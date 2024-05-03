@@ -5,7 +5,7 @@
 replicaCount: 1
 
 image:
-  repository: us.gcr.io/sleipnir/celebrityskateboards-spa-angular
+  repository: derekpedersen/celebrityskateboards
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
   tag: ""
@@ -47,19 +47,19 @@ ingress:
     kubernetes.io/ingress.class: nginx
     cert-manager.io/cluster-issuer: letsencrypt-prod
   hosts:
-    - host: celebrityskateboards.com
+    - host: kieranpedersen.com
       paths:
         - path: /
           pathType: ImplementationSpecific
-    - host: www.celebrityskateboards.com
+    - host: www.kieranpedersen.com
       paths:
         - path: /
           pathType: ImplementationSpecific
   tls:
    - secretName: celebrityskateboards-com-tls
      hosts:
-       - celebrityskateboards.com
-       - www.celebrityskateboards.com
+       - kieranpedersen.com
+       - www.kieranpedersen.com
 
 resources: {}
   # We usually recommend not to specify default resources and to leave this as a conscious
