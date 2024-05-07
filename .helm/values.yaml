@@ -55,11 +55,21 @@ ingress:
       paths:
         - path: /
           pathType: ImplementationSpecific
+    - host: celebrityskateboards.com
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+    - host: www.celebrityskateboards.com
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
   tls:
    - secretName: celebrityskateboards-com-tls
      hosts:
        - kieranpedersen.com
        - www.kieranpedersen.com
+       - celebrityskateboards.com
+       - www.celebrityskateboards.com
 
 resources: {}
   # We usually recommend not to specify default resources and to leave this as a conscious
