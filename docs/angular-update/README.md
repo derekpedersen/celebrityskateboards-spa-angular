@@ -8,7 +8,7 @@ baseline. The planned destination is Angular 22; confirm support before executio
 
 | Phase | Transition | Status | Tracking |
 | --- | --- | --- | --- |
-| phase_13 | Angular 13 baseline | Not Started | [Checklist](phase_13.md) |
+| phase_13 | Angular 13 baseline | Blocked: Docker/CI gates | [Checklist](phase_13.md) |
 | phase_14 | 13 -> 14 | Not Started | [Checklist](phase_14.md) |
 | phase_15 | 14 -> 15 | Not Started | [Checklist](phase_15.md) |
 | phase_16 | 15 -> 16 | Not Started | [Checklist](phase_16.md) |

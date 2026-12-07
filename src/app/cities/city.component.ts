@@ -5,7 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Skatepark } from '../skateparks/skatepark.model';
 
 @Component({
-    // tslint:disable-next-line: component-selector
+    // eslint-disable-next-line @angular-eslint/component-selector
     selector: 'city',
     templateUrl: './city.component.html',
     styleUrls: ['./city.component.scss']

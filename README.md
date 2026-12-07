@@ -5,38 +5,74 @@
 
 [CelebritySkateboards.com](https://celebrityskateboards.com) is a Single Page Application (SPA) written in [Angular](https://angular.io).
 
+## Phase 13 Setup
+
+The temporary migration baseline uses Angular 13.4.0, Node 16.20.2, and npm
+8.19.4. Angular 13 and Node 16 are unsupported; do not deploy this intermediate
+baseline. See the [Angular Update Tracker](docs/angular-update/README.md).
+
+Install nvm, then run:
+
+```bash
+source "$HOME/.nvm/nvm.sh" --no-use
+nvm install
+nvm use
+npm ci
+```
+
+Use the local CLI with `npm run ng -- <command>`, not a global latest CLI.
+Run `npm start` for http://localhost:4200/ with the configured API proxy.
+The backend must be running for real data. The existing start command disables
+host checks and binds all interfaces; use it only on a trusted local network.
+
+Validate with `npm run build`, `npm run lint`, `npm test`, and `npm run smoke`.
+Build output is `dist/celebrityskateboards-spa-angular`; coverage is `coverage/`.
+Tests require installed Google Chrome, with `CHROME_BIN` set if needed.
+Smoke tests start a server on port 4201 and mock APIs for desktop/mobile checks;
+that port must be free. No Playwright browser download or backend is needed.
+Screenshots and failure traces go to ignored `test-results/`.
+
+Jenkins agents require Bash, nvm at `$HOME/.nvm`, Node/npm download access,
+installed Chrome, and Docker. Verify the pipeline on the actual agent.
+Run `npm run docker:build` and serve the image on port 8080 to verify Nginx
+nested-route reloads; development-server smoke tests do not prove container serving.
+
+Playwright 1.40.1 and the Node 16 compatibility overrides are temporary. Revisit
+them when later phases update Node. Protractor remains until phase_16; it is not
+the baseline browser gate. Review legacy audit findings without forced upgrades.
+
 ## Angular CLI
 
 ```bash
-npm install -g @angular/cli
+npm run ng -- version
 ```
 
 ### Development server
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Run `npm start` and open http://localhost:4200/ for the local development server.
 
 ### Code scaffolding
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Run `npm run ng -- generate component component-name` to generate a component.
 
 ### Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `-prod` flag for a production build.
+Run `npm run build`. Output is written to `dist/celebrityskateboards-spa-angular`.
 
 #### Production
 
 ```bash
-ng build --prod --build-optimizer
+npm run build
 ```
 
 ### Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Run `npm test` for [Karma](https://karma-runner.github.io) unit tests and coverage.
 
 ### Running end-to-end tests
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+Run `npm run smoke` for the baseline browser checks. `npm run e2e` remains the legacy Protractor command until phase_16.
 
 ### Further help
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/main/README.md).
+Run `npm run ng -- help` or consult the [Angular CLI README](https://github.com/angular/angular-cli/blob/main/README.md).

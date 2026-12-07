@@ -4,7 +4,7 @@ import { SkateparkService } from '../skateparks/skatepark.service';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
-  // tslint:disable-next-line: component-selector
+  // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'cities-sidenav',
   templateUrl: './cities-sidenav.component.html',
   styleUrls: ['./cities-sidenav.component.scss']
