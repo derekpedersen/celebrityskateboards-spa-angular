@@ -1,3 +1,17 @@
+.sidenav-layout,
+.route-outlet {
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 100%;
+  min-width: 100%;
+  width: 100%;
+}
+
+.sidenav-layout {
+  display: flex;
+  flex-direction: column;
+}
+
 .center {
   position: absolute;
   top: 50%;

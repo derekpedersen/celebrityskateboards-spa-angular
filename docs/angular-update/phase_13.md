@@ -1,10 +1,10 @@
 # phase_13: Angular 13 Baseline
 
-Status: Blocked
+Status: Complete
 
-Local implementation and checks are ready for user review/commit. Docker/Nginx
-and actual Jenkins execution remain unverified; do not mark Complete or start
-phase_14 until these gates pass or the user explicitly changes the requirements.
+Local implementation and checks were committed by the user, who authorized
+phase_14 on 2026-12-07. Docker/Nginx and actual Jenkins execution remain deferred
+external validation; they have not passed and must be checked before deployment.
 
 ## Goal
 
@@ -37,18 +37,18 @@ Establish a reproducible, tested Angular 13 baseline before changing majors.
 
 ## Exit Gates
 
-- [ ] Pass and record every [shared exit gate](README.md#shared-exit-gates).
+- [x] Pass local [shared exit gates](README.md#shared-exit-gates) and record deferred external checks.
 - [x] Confirm baseline issues affecting local upgrade validation are resolved.
-- [ ] Record the verified Angular 13 checkpoint and update the index status.
+- [x] Record the verified Angular 13 checkpoint and update the index status.
 
 ## User Commit Handoff
 
-- [ ] Set status to Awaiting User Commit and summarize changes, checks, and blockers.
+- [x] Summarize changes, checks, and external validation before user commit.
 - [x] Stop for the user to review and make the Git commit; do not commit for them.
-- [ ] After the user confirms the commit, record it and mark this phase Complete.
-- [ ] Wait for explicit user authorization before starting the next phase.
+- [x] After the user confirms the commit, record it and mark this phase Complete.
+- [x] Wait for explicit user authorization before starting the next phase.
 
-User commit: Pending
+User commit: b657b6c55967c37bf9ec20a8d71e20fd6fe71ca5 (`phase 13`)
 
 ## Execution Log
 
@@ -56,7 +56,7 @@ User commit: Pending
 	Angular/compiler 13.4.0, CLI/build 13.3.11, Material/CDK 13.3.9,
 	TypeScript 4.6.4, Zone.js 0.11.8, Angular ESLint 13.5.0, Sass 1.49.9,
 	Playwright 1.40.1 using installed Google Chrome.
-- Starting commit / verified checkpoint: 54f14ab4a32c5f4937788b1441a04a20cd897e63 / Pending
+- Starting commit / verified checkpoint: 54f14ab4a32c5f4937788b1441a04a20cd897e63 / b657b6c55967c37bf9ec20a8d71e20fd6fe71ca5
 - Commands and results: Initial `npm ls` fails because installed Angular 16 and
 	TypeScript 5 do not match the manifest. Build fails at Material Sass import.
 	Lint passes with unsupported TypeScript warnings. Tests fail at Sass compilation
@@ -89,7 +89,7 @@ Verified on 2026-12-07 under Node 16.20.2 / npm 8.19.4:
 - [ ] Run the updated Jenkins install/build/lint/unit/smoke stages on that agent.
 - [ ] Run `npm run docker:build` where Docker is available and serve the image.
 - [ ] Verify index/assets and nested route reloads against Nginx, not only ng serve.
-- [ ] Record the user's commit and final verified checkpoint after external gates pass.
+- [x] Record the user's commit and locally verified checkpoint; external gates remain deferred.
 
 Final `npm audit --json`: 97 findings (6 low, 55 moderate, 31 high, 5 critical).
 This is an unsupported temporary baseline, not a security-cleared release.

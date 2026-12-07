@@ -8,8 +8,8 @@ baseline. The planned destination is Angular 22; confirm support before executio
 
 | Phase | Transition | Status | Tracking |
 | --- | --- | --- | --- |
-| phase_13 | Angular 13 baseline | Blocked: Docker/CI gates | [Checklist](phase_13.md) |
-| phase_14 | 13 -> 14 | Not Started | [Checklist](phase_14.md) |
+| phase_13 | Angular 13 baseline | Complete | [Checklist](phase_13.md) |
+| phase_14 | 13 -> 14 | Awaiting User Commit | [Checklist](phase_14.md) |
 | phase_15 | 14 -> 15 | Not Started | [Checklist](phase_15.md) |
 | phase_16 | 15 -> 16 | Not Started | [Checklist](phase_16.md) |
 | phase_17 | 16 -> 17 | Not Started | [Checklist](phase_17.md) |
@@ -24,6 +24,10 @@ baseline. The planned destination is Angular 22; confirm support before executio
 - Use statuses: Not Started, In Progress, Blocked, Awaiting User Commit, Complete.
 - Update this table and the phase's status together.
 - Complete the previous phase's required work and exit gates before proceeding.
+- On 2026-12-07 the user authorized continuing local upgrade phases after the
+	phase_13 commit. Docker/Nginx and actual Jenkins checks are deferred until a
+	suitable environment is available; they remain required before deployment and
+	must never be reported as passed based on local development-server checks.
 - At the end of every phase, set its status to Awaiting User Commit, summarize
 	changes and validation results, and stop so the user can review and commit.
 - The user performs all Git commits; the assistant must not commit on their behalf.

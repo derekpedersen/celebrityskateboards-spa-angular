@@ -39,6 +39,12 @@ test('homepage, sidenav, state, city, park, and route reload', async ({ page }) 
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Velkommen!' })).toBeVisible();
   await expect(page.locator('.overlay')).toHaveCount(0);
+  const layout = page.locator('.sidenav-layout');
+  await expect(layout).toHaveCSS('display', 'flex');
+  await expect(layout).toHaveCSS('flex-direction', 'column');
+  await expect(layout).toHaveCSS('box-sizing', 'border-box');
+  await expect(layout).toHaveCSS('min-height', '100%');
+  await expect(layout).toHaveCSS('min-width', '100%');
   await page.locator('.navbutton').click();
   const sidenav = page.locator('mat-sidenav');
   await expect(sidenav).toBeVisible();

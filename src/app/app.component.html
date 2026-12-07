@@ -4,14 +4,14 @@
     </button>
     <span routerLink='/' class="title">Celebrity Skateboards</span>
 </mat-toolbar>
-<mat-sidenav-container fxFlexFill fxLayout="column" (backdropClick)="snav.close()">
+<mat-sidenav-container class="sidenav-layout" (backdropClick)="snav.close()">
     <mat-sidenav #snav>
         <mat-accordion>
             <states [states]="states"></states>
         </mat-accordion>
     </mat-sidenav>
     <mat-sidenav-content>
-        <router-outlet fxFlexFill *ngIf="!isLoading"></router-outlet>
+        <router-outlet class="route-outlet" *ngIf="!isLoading"></router-outlet>
     </mat-sidenav-content>
 </mat-sidenav-container>
 
