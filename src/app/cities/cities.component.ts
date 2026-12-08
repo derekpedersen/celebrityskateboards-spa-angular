@@ -4,10 +4,11 @@ import { SkateparkService } from '../skateparks/skatepark.service';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'cities',
-  templateUrl: './cities.component.html',
-  styleUrls: ['./cities.component.scss']
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: 'cities',
+    templateUrl: './cities.component.html',
+    styleUrls: ['./cities.component.scss'],
+    standalone: false
 })
 export class CitiesComponent implements OnInit {
 

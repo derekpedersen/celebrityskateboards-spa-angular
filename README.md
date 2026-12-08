@@ -5,13 +5,13 @@
 
 [CelebritySkateboards.com](https://celebrityskateboards.com) is a Single Page Application (SPA) written in [Angular](https://angular.io).
 
-## Phase 18 Setup
+## Phase 19 Setup
 
-The temporary migration baseline uses Angular 18.2.14, Node 20.20.2, and npm
-10.8.2. Angular 18 and Node 20 are unsupported; do not deploy this intermediate
+The temporary migration baseline uses Angular 19.2.25, Node 20.20.2, and npm
+10.8.2. Angular 19 and Node 20 are unsupported; do not deploy this intermediate
 baseline. See the [Angular Update Tracker](docs/angular-update/README.md).
 
-The project uses TypeScript 5.4.5. In VS Code, select the workspace TypeScript
+The project uses TypeScript 5.8.3. In VS Code, select the workspace TypeScript
 version when editing this legacy phase; newer editor compilers may report
 deprecations that do not apply to the project's supported compiler.
 
@@ -25,6 +25,8 @@ npm ci
 ```
 
 Use the local CLI with `npm run ng -- <command>`, not a global latest CLI.
+The app retains NgModule bootstrap. Generated components default to
+non-standalone SCSS components; standalone conversion is separate work.
 The repository's `.npmrc` sets `omit=peer` so the Angular builder's unused
 optional Protractor peer is not installed. npm still resolves and checks peer
 compatibility; required tooling is explicitly declared. Revisit this setting

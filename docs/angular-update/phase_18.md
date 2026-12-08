@@ -1,6 +1,6 @@
 # phase_18: Angular 17 -> 18
 
-Status: Awaiting User Commit
+Status: Complete
 
 ## Goal
 
@@ -36,16 +36,16 @@ Reach Angular 18, then modernize the build system in a separately validated chec
 - [ ] Confirm container serving and direct route reloads where Docker is available; deferred.
 - [x] Record before/after bundle sizes and explain meaningful changes.
 - [x] Record the validated Angular 18 working tree and update the index status.
-- [ ] Record the user's Angular 18 commit as the final checkpoint.
+- [x] Record the user's Angular 18 commit as the final checkpoint.
 
 ## User Commit Handoff
 
 - [x] Set status to Awaiting User Commit and summarize changes, checks, and blockers.
 - [x] Stop for the user to review and make the Git commit; do not commit for them.
-- [ ] After the user confirms the commit, record it and mark this phase Complete.
-- [ ] Wait for explicit user authorization before starting the next phase.
+- [x] After the user confirms the commit, record it and mark this phase Complete.
+- [x] Wait for explicit user authorization before starting the next phase.
 
-User commit: Pending
+User commit: e9208ba882a3a26ef777eea8b80866799d553f40 (`phase 18`).
 
 ## Execution Log
 

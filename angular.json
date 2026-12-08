@@ -13,7 +13,8 @@
       "prefix": "app",
       "schematics": {
         "@schematics/angular:component": {
-          "styleext": "scss"
+          "style": "scss",
+          "standalone": false
         }
       },
       "architect": {

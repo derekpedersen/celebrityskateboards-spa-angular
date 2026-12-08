@@ -5,10 +5,11 @@ import { SkateparkService } from './skateparks/skatepark.service';
 import { States } from './states/state.model';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'celebrityskateboards',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: 'celebrityskateboards',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss'],
+    standalone: false
 })
 export class AppComponent implements OnInit {
   title = 'app';

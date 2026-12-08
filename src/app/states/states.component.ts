@@ -4,10 +4,11 @@ import { SkateparkService } from '../skateparks/skatepark.service';
 import { States } from './state.model';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'states',
-  templateUrl: './states.component.html',
-  styleUrls: ['./states.component.scss']
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: 'states',
+    templateUrl: './states.component.html',
+    styleUrls: ['./states.component.scss'],
+    standalone: false
 })
 export class StatesComponent implements OnInit {
 

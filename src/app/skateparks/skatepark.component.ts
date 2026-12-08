@@ -6,10 +6,11 @@ import { ActivatedRoute } from '@angular/router';
 import { SkateparkService } from './skatepark.service';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'skatepark',
-  templateUrl: './skatepark.component.html',
-  styleUrls: ['./skatepark.style.css']
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: 'skatepark',
+    templateUrl: './skatepark.component.html',
+    styleUrls: ['./skatepark.style.css'],
+    standalone: false
 })
 
 export class SkateparkComponent implements OnInit {
@@ -52,7 +53,10 @@ export class SkateparkComponent implements OnInit {
     }
 }
 
-@Pipe({ name: 'safeHtml' })
+@Pipe({
+    name: 'safeHtml',
+    standalone: false
+})
 export class Safe implements PipeTransform {
     constructor(private sanitizer: DomSanitizer) { }
 

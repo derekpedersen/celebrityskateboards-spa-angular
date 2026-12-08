@@ -8,7 +8,8 @@ import { Skatepark } from '../skateparks/skatepark.model';
     // eslint-disable-next-line @angular-eslint/component-selector
     selector: 'city',
     templateUrl: './city.component.html',
-    styleUrls: ['./city.component.scss']
+    styleUrls: ['./city.component.scss'],
+    standalone: false
 })
 export class CityComponent implements OnInit {
 
