@@ -5,13 +5,13 @@
 
 [CelebritySkateboards.com](https://celebrityskateboards.com) is a Single Page Application (SPA) written in [Angular](https://angular.io).
 
-## Phase 16 Setup
+## Phase 17 Setup
 
-The temporary migration baseline uses Angular 16.2.12, Node 16.20.2, and npm
-8.19.4. Angular 16 and Node 16 are unsupported; do not deploy this intermediate
+The temporary migration baseline uses Angular 17.3.12, Node 20.20.2, and npm
+10.8.2. Angular 17 and Node 20 are unsupported; do not deploy this intermediate
 baseline. See the [Angular Update Tracker](docs/angular-update/README.md).
 
-The project uses TypeScript 4.9.5. In VS Code, select the workspace TypeScript
+The project uses TypeScript 5.4.5. In VS Code, select the workspace TypeScript
 version when editing this legacy phase; newer editor compilers may report
 deprecations that do not apply to the project's supported compiler.
 
@@ -25,7 +25,7 @@ npm ci
 ```
 
 Use the local CLI with `npm run ng -- <command>`, not a global latest CLI.
-The repository's `.npmrc` sets `omit=peer` so the Angular 16 builder's unused
+The repository's `.npmrc` sets `omit=peer` so the Angular 17 builder's unused
 optional Protractor peer is not installed. npm still resolves and checks peer
 compatibility; required tooling is explicitly declared. Revisit this setting
 when upgrading the builder. Optional peer metadata can remain in the lockfile.
@@ -45,8 +45,8 @@ installed Chrome, and Docker. Verify the pipeline on the actual agent.
 Run `npm run docker:build` and serve the image on port 8080 to verify Nginx
 nested-route reloads; development-server smoke tests do not prove container serving.
 
-Playwright 1.40.1 and the Node 16 compatibility overrides are temporary. Revisit
-them when later phases update Node. Protractor's harness, direct dependencies,
+Playwright is pinned to 1.58.2; the old Node 16 compatibility overrides have been
+removed. Protractor's harness, direct dependencies,
 and builder target have been removed. Review audit findings without forced upgrades.
 
 ## Angular CLI

@@ -1,6 +1,6 @@
 # phase_16: Angular 15 -> 16
 
-Status: Awaiting User Commit
+Status: Complete
 
 ## Goal
 
@@ -37,16 +37,16 @@ Reach Angular 16 and replace Protractor before the Angular 17 upgrade.
 - [x] Confirm Playwright runs locally in CI mode without installed Protractor.
 - [ ] Verify actual Jenkins execution on its provisioned agent; deferred by user.
 - [x] Record the validated working tree and update the index status.
-- [ ] Record the user's Angular 16 commit as the final checkpoint.
+- [x] Record the user's Angular 16 commit as the final checkpoint.
 
 ## User Commit Handoff
 
 - [x] Set status to Awaiting User Commit and summarize changes, checks, and blockers.
 - [x] Stop for the user to review and make the Git commit; do not commit for them.
-- [ ] After the user confirms the commit, record it and mark this phase Complete.
-- [ ] Wait for explicit user authorization before starting the next phase.
+- [x] After the user confirms the commit, record it and mark this phase Complete.
+- [x] Wait for explicit user authorization before starting the next phase.
 
-User commit: Pending
+User commit: 172763770d14007d7cb84ff6aa282c4524574c5e (`phase16`)
 
 ## Execution Log
 
@@ -54,7 +54,7 @@ User commit: Pending
 	Angular/compiler 16.2.12, CLI/build 16.2.16, Material/CDK 16.2.14,
 	Angular ESLint 16.3.1, TypeScript 4.9.5, RxJS 7.8.2, Zone.js 0.13.3,
 	Node typings 16.18.11, Playwright 1.40.1 using installed Google Chrome.
-- Starting commit / verified checkpoint: 3042d02649dae3b389b4f8cc4dd5eb5ba3706ca0 / Pending
+- Starting commit / verified checkpoint: 3042d02649dae3b389b4f8cc4dd5eb5ba3706ca0 / 172763770d14007d7cb84ff6aa282c4524574c5e
 - Commands and results: Official core/CLI/ESLint and Material/CDK migrations
 	completed. Final clean install, production build, lint, 11 unit tests, and
 	8 desktop/mobile Playwright tests with CI settings pass.

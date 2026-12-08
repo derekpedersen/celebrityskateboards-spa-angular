@@ -11,8 +11,8 @@ baseline. The planned destination is Angular 22; confirm support before executio
 | phase_13 | Angular 13 baseline | Complete | [Checklist](phase_13.md) |
 | phase_14 | 13 -> 14 | Complete | [Checklist](phase_14.md) |
 | phase_15 | 14 -> 15 | Complete | [Checklist](phase_15.md) |
-| phase_16 | 15 -> 16 | Awaiting User Commit | [Checklist](phase_16.md) |
-| phase_17 | 16 -> 17 | Not Started | [Checklist](phase_17.md) |
+| phase_16 | 15 -> 16 | Complete | [Checklist](phase_16.md) |
+| phase_17 | 16 -> 17 | Awaiting User Commit | [Checklist](phase_17.md) |
 | phase_18 | 17 -> 18 | Not Started | [Checklist](phase_18.md) |
 | phase_19 | 18 -> 19 | Not Started | [Checklist](phase_19.md) |
 | phase_20 | 19 -> 20 | Not Started | [Checklist](phase_20.md) |

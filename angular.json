@@ -65,18 +65,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "celebrityskateboards-spa-angular:build"
+            "buildTarget": "celebrityskateboards-spa-angular:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "celebrityskateboards-spa-angular:build:production"
+              "buildTarget": "celebrityskateboards-spa-angular:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "celebrityskateboards-spa-angular:build"
+            "buildTarget": "celebrityskateboards-spa-angular:build"
           }
         },
         "test": {
