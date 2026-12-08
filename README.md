@@ -5,13 +5,13 @@
 
 [CelebritySkateboards.com](https://celebrityskateboards.com) is a Single Page Application (SPA) written in [Angular](https://angular.io).
 
-## Phase 14 Setup
+## Phase 15 Setup
 
-The temporary migration baseline uses Angular 14.3.0, Node 16.20.2, and npm
-8.19.4. Angular 14 and Node 16 are unsupported; do not deploy this intermediate
+The temporary migration baseline uses Angular 15.2.10, Node 16.20.2, and npm
+8.19.4. Angular 15 and Node 16 are unsupported; do not deploy this intermediate
 baseline. See the [Angular Update Tracker](docs/angular-update/README.md).
 
-The project uses TypeScript 4.6.4. In VS Code, select the workspace TypeScript
+The project uses TypeScript 4.9.5. In VS Code, select the workspace TypeScript
 version when editing this legacy phase; newer editor compilers may report
 deprecations that do not apply to the project's supported compiler.
 

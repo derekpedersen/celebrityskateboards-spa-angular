@@ -1,6 +1,6 @@
 # phase_14: Angular 13 -> 14
 
-Status: Awaiting User Commit
+Status: Complete
 
 ## Goal
 
@@ -31,23 +31,23 @@ Reach a verified Angular 14 app and remove Flex Layout as a future upgrade block
 - [x] Pass local [shared exit gates](README.md#shared-exit-gates); record deferred external checks.
 - [x] Confirm sidenav and full-size layout rules on desktop/mobile using assertions and screenshots.
 - [x] Record the validated Angular 14 working tree and update the index status.
-- [ ] Record the user's Angular 14 commit as the final phase checkpoint.
+- [x] Record the user's Angular 14 commit as the final phase checkpoint.
 
 ## User Commit Handoff
 
 - [x] Set status to Awaiting User Commit and summarize changes, checks, and blockers.
 - [x] Stop for the user to review and make the Git commit; do not commit for them.
-- [ ] After the user confirms the commit, record it and mark this phase Complete.
-- [ ] Wait for explicit user authorization before starting the next phase.
+- [x] After the user confirms the commit, record it and mark this phase Complete.
+- [x] Wait for explicit user authorization before starting the next phase.
 
-User commit: Pending
+User commit: 3046258d0a2e5fecdd908dd426a39b1aa4743f49 (`phase14`)
 
 ## Execution Log
 
 - Toolchain and exact package versions: Node 16.20.2 / npm 8.19.4;
 	Angular/compiler 14.3.0, CLI/build 14.2.13, Material/CDK 14.2.7,
 	Angular ESLint 14.4.0, TypeScript 4.6.4, RxJS 7.8.2, Zone.js 0.11.8.
-- Starting commit / verified checkpoint: b657b6c55967c37bf9ec20a8d71e20fd6fe71ca5 / Pending
+- Starting commit / verified checkpoint: b657b6c55967c37bf9ec20a8d71e20fd6fe71ca5 / 3046258d0a2e5fecdd908dd426a39b1aa4743f49
 - Commands and results: CSS-only replacement passed 6 desktop/mobile smoke
 	checks on Angular 13. Official core/CLI/ESLint update passed, followed by
 	6 smoke checks with explicit column/full-size CSS assertions. Official

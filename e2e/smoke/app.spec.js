@@ -1,4 +1,13 @@
 const { test, expect } = require('@playwright/test');
+const path = require('path');
+
+async function captureMaterial(page, name) {
+  const filename = `${test.info().project.name}-${name}.png`;
+  const destination = process.env.MATERIAL_SCREENSHOT_DIR
+    ? path.join(process.env.MATERIAL_SCREENSHOT_DIR, filename)
+    : test.info().outputPath(filename);
+  await page.screenshot({ path: destination, fullPage: true });
+}
 
 const park = {
   id: 'baseline-park',
@@ -38,6 +47,8 @@ test('homepage, sidenav, state, city, park, and route reload', async ({ page }) 
   await mockApi(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Velkommen!' })).toBeVisible();
+  await expect(page.locator('.paragraph').first()).toHaveCSS('font-family', 'Roboto, "Helvetica Neue", sans-serif');
+  await expect(page.locator('.paragraph').first()).toHaveCSS('line-height', 'normal');
   await expect(page.locator('.overlay')).toHaveCount(0);
   const layout = page.locator('.sidenav-layout');
   await expect(layout).toHaveCSS('display', 'flex');
@@ -45,8 +56,15 @@ test('homepage, sidenav, state, city, park, and route reload', async ({ page }) 
   await expect(layout).toHaveCSS('box-sizing', 'border-box');
   await expect(layout).toHaveCSS('min-height', '100%');
   await expect(layout).toHaveCSS('min-width', '100%');
+  await captureMaterial(page, 'homepage');
   await page.locator('.navbutton').click();
   const sidenav = page.locator('mat-sidenav');
+  await expect(sidenav).toBeVisible();
+  await captureMaterial(page, 'sidenav');
+  await sidenav.focus();
+  await page.keyboard.press('Escape');
+  await expect(sidenav).toBeHidden();
+  await page.locator('.navbutton').click();
   await expect(sidenav).toBeVisible();
   await sidenav.locator('mat-expansion-panel-header').filter({ hasText: 'Washington' }).click();
   await expect(page).toHaveURL(/\/skateparks\/Washington$/);
@@ -57,7 +75,7 @@ test('homepage, sidenav, state, city, park, and route reload', async ({ page }) 
   await expect(page.locator('skatepark mat-card-title')).toHaveText('Baseline Park');
   await page.reload();
   await expect(page.locator('skatepark mat-card-title')).toHaveText('Baseline Park');
-  await page.screenshot({ path: test.info().outputPath('park.png'), fullPage: true });
+  await captureMaterial(page, 'park');
   expect(errors).toEqual([]);
 });
 
