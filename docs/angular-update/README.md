@@ -12,8 +12,8 @@ baseline. The planned destination is Angular 22; confirm support before executio
 | phase_14 | 13 -> 14 | Complete | [Checklist](phase_14.md) |
 | phase_15 | 14 -> 15 | Complete | [Checklist](phase_15.md) |
 | phase_16 | 15 -> 16 | Complete | [Checklist](phase_16.md) |
-| phase_17 | 16 -> 17 | Awaiting User Commit | [Checklist](phase_17.md) |
-| phase_18 | 17 -> 18 | Not Started | [Checklist](phase_18.md) |
+| phase_17 | 16 -> 17 | Complete | [Checklist](phase_17.md) |
+| phase_18 | 17 -> 18 | Awaiting User Commit | [Checklist](phase_18.md) |
 | phase_19 | 18 -> 19 | Not Started | [Checklist](phase_19.md) |
 | phase_20 | 19 -> 20 | Not Started | [Checklist](phase_20.md) |
 | phase_21 | 20 -> 21 | Not Started | [Checklist](phase_21.md) |
@@ -62,9 +62,10 @@ Apply these gates in every phase and record actual results in its execution log.
 - CI checks: install, build, lint, tests, and appropriate browser/container gates.
 
 Record the exact replacement commands when test runners or builders change.
-The existing Dockerfile expects `dist/celebrityskateboards-spa-angular`; changing
-builders can change that artifact location. A successful Docker build alone does
-not prove that the application is being served correctly.
+As of phase_18, the Dockerfile expects
+`dist/celebrityskateboards-spa-angular/browser`. Changing builders can change
+that artifact location. A successful Docker build alone does not prove that the
+application is being served correctly.
 
 ## References
 

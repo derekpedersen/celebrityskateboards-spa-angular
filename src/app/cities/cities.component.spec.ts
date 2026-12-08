@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CitiesComponent } from './cities.component';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
@@ -15,7 +15,7 @@ describe('CitiesComponent', () => {
   let response: Subject<Skatepark[]>;
   let service: jasmine.SpyObj<SkateparkService>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     response = new Subject<Skatepark[]>();
     service = jasmine.createSpyObj('SkateparkService', ['getSkateparksByStateAndCity']);
     service.getSkateparksByStateAndCity.and.returnValue(response);

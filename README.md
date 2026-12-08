@@ -5,10 +5,10 @@
 
 [CelebritySkateboards.com](https://celebrityskateboards.com) is a Single Page Application (SPA) written in [Angular](https://angular.io).
 
-## Phase 17 Setup
+## Phase 18 Setup
 
-The temporary migration baseline uses Angular 17.3.12, Node 20.20.2, and npm
-10.8.2. Angular 17 and Node 20 are unsupported; do not deploy this intermediate
+The temporary migration baseline uses Angular 18.2.14, Node 20.20.2, and npm
+10.8.2. Angular 18 and Node 20 are unsupported; do not deploy this intermediate
 baseline. See the [Angular Update Tracker](docs/angular-update/README.md).
 
 The project uses TypeScript 5.4.5. In VS Code, select the workspace TypeScript
@@ -25,16 +25,19 @@ npm ci
 ```
 
 Use the local CLI with `npm run ng -- <command>`, not a global latest CLI.
-The repository's `.npmrc` sets `omit=peer` so the Angular 17 builder's unused
+The repository's `.npmrc` sets `omit=peer` so the Angular builder's unused
 optional Protractor peer is not installed. npm still resolves and checks peer
 compatibility; required tooling is explicitly declared. Revisit this setting
 when upgrading the builder. Optional peer metadata can remain in the lockfile.
 Run `npm start` for http://localhost:4200/ with the configured API proxy.
-The backend must be running for real data. The existing start command disables
-host checks and binds all interfaces; use it only on a trusted local network.
+The backend must be running for real data. The start command binds all interfaces;
+use it only on a trusted local network. The application builder uses its normal
+host checks; the unsupported `--disable-host-check` flag has been removed.
 
 Validate with `npm run build`, `npm run lint`, `npm test`, and `npm run smoke`.
-Build output is `dist/celebrityskateboards-spa-angular`; coverage is `coverage/`.
+The application builder writes browser output to
+`dist/celebrityskateboards-spa-angular/browser`; coverage is `coverage/`.
+The Dockerfile copies that browser directory into Nginx's document root.
 Tests require installed Google Chrome, with `CHROME_BIN` set if needed.
 Smoke tests start a server on port 4201 and mock APIs for desktop/mobile checks;
 that port must be free. No Playwright browser download or backend is needed.
@@ -65,7 +68,7 @@ Run `npm run ng -- generate component component-name` to generate a component.
 
 ### Build
 
-Run `npm run build`. Output is written to `dist/celebrityskateboards-spa-angular`.
+Run `npm run build`. Browser output is written to `dist/celebrityskateboards-spa-angular/browser`.
 
 #### Production
 

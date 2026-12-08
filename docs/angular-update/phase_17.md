@@ -1,11 +1,10 @@
 # phase_17: Angular 16 -> 17
 
-Status: Awaiting User Commit
+Status: Complete
 
-Application changes are already in the existing `phase17` commit
-`5dd17c992fa1553decbbd440ac5da971d4636b0b`. Only these final tracker updates
-remain uncommitted. The assistant did not create that commit and has not started
-phase_18; user confirmation/continuation authorization is still required.
+The user amended the `phase17` commit to include the final tracker changes and
+authorized phase_18. Verified checkpoint:
+`99f2b6e7bf3b610980490a214fbddfe52fb07941`. External deployment checks remain deferred.
 
 ## Goal
 
@@ -39,17 +38,16 @@ Reach Angular 17 without legacy Material or Protractor blockers.
 - [x] Pass local [shared exit gates](README.md#shared-exit-gates); external checks remain deferred.
 - [x] Confirm no legacy Material imports or migration TODOs remain.
 - [x] Record the validated Angular 17 working tree and update the index status.
-- [ ] Record the user's Angular 17 commit as the final phase checkpoint.
+- [x] Record the user's Angular 17 commit as the final phase checkpoint.
 
 ## User Commit Handoff
 
 - [x] Set status to Awaiting User Commit and summarize changes, checks, and blockers.
 - [x] Stop for the user to review and make the Git commit; do not commit for them.
-- [ ] After the user confirms the commit, record it and mark this phase Complete.
-- [ ] Wait for explicit user authorization before starting the next phase.
+- [x] After the user confirms the commit, record it and mark this phase Complete.
+- [x] Wait for explicit user authorization before starting the next phase.
 
-User commit: 5dd17c992fa1553decbbd440ac5da971d4636b0b (`phase17` application changes);
-final tracker update commit pending.
+User commit: 99f2b6e7bf3b610980490a214fbddfe52fb07941 (`phase17`, amended).
 
 ## Execution Log
 
@@ -57,7 +55,7 @@ final tracker update commit pending.
 	Angular/compiler 17.3.12, CLI/build 17.3.17, Material/CDK 17.3.10,
 	Angular ESLint 17.5.3, TypeScript 5.4.5, Zone.js 0.14.10,
 	Node typings 20.11.30, Playwright 1.58.2, RxJS 7.8.2.
-- Starting commit / verified checkpoint: 172763770d14007d7cb84ff6aa282c4524574c5e / 5dd17c992fa1553decbbd440ac5da971d4636b0b
+- Starting commit / verified checkpoint: 172763770d14007d7cb84ff6aa282c4524574c5e / 99f2b6e7bf3b610980490a214fbddfe52fb07941
 - Commands and results: Public Zone.js runtime/testing entry points passed
 	all 11 unit tests on the Angular 16 baseline. Node 20.20.2 installed and npm
 	10.8.2 verified. Official Angular 17 core/CLI/ESLint and Material/CDK migrations
