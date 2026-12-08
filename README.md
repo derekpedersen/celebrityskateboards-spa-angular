@@ -5,10 +5,10 @@
 
 [CelebritySkateboards.com](https://celebrityskateboards.com) is a Single Page Application (SPA) written in [Angular](https://angular.io).
 
-## Phase 15 Setup
+## Phase 16 Setup
 
-The temporary migration baseline uses Angular 15.2.10, Node 16.20.2, and npm
-8.19.4. Angular 15 and Node 16 are unsupported; do not deploy this intermediate
+The temporary migration baseline uses Angular 16.2.12, Node 16.20.2, and npm
+8.19.4. Angular 16 and Node 16 are unsupported; do not deploy this intermediate
 baseline. See the [Angular Update Tracker](docs/angular-update/README.md).
 
 The project uses TypeScript 4.9.5. In VS Code, select the workspace TypeScript
@@ -25,6 +25,10 @@ npm ci
 ```
 
 Use the local CLI with `npm run ng -- <command>`, not a global latest CLI.
+The repository's `.npmrc` sets `omit=peer` so the Angular 16 builder's unused
+optional Protractor peer is not installed. npm still resolves and checks peer
+compatibility; required tooling is explicitly declared. Revisit this setting
+when upgrading the builder. Optional peer metadata can remain in the lockfile.
 Run `npm start` for http://localhost:4200/ with the configured API proxy.
 The backend must be running for real data. The existing start command disables
 host checks and binds all interfaces; use it only on a trusted local network.
@@ -42,8 +46,8 @@ Run `npm run docker:build` and serve the image on port 8080 to verify Nginx
 nested-route reloads; development-server smoke tests do not prove container serving.
 
 Playwright 1.40.1 and the Node 16 compatibility overrides are temporary. Revisit
-them when later phases update Node. Protractor remains until phase_16; it is not
-the baseline browser gate. Review legacy audit findings without forced upgrades.
+them when later phases update Node. Protractor's harness, direct dependencies,
+and builder target have been removed. Review audit findings without forced upgrades.
 
 ## Angular CLI
 
@@ -75,7 +79,11 @@ Run `npm test` for [Karma](https://karma-runner.github.io) unit tests and covera
 
 ### Running end-to-end tests
 
-Run `npm run smoke` for the baseline browser checks. `npm run e2e` remains the legacy Protractor command until phase_16.
+Run `npm run e2e` for Playwright browser checks; `npm run smoke` runs the same suite.
+The suite covers desktop/mobile navigation, keyboard sidenav behavior, pending
+requests, empty results, API failures, and nested route reloads with API fixtures.
+Jenkins uses `CI=true npm run e2e` and requires installed Google Chrome (or
+`CHROME_BIN` pointing to its executable); no WebDriver or Protractor setup is needed.
 
 ### Further help
 

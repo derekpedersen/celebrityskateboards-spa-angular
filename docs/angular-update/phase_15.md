@@ -1,6 +1,6 @@
 # phase_15: Angular 14 -> 15
 
-Status: Awaiting User Commit
+Status: Complete
 
 ## Goal
 
@@ -34,16 +34,16 @@ Reach Angular 15 and complete the Material MDC migration without redesigning the
 - [x] Compare Material screenshots and keyboard/sidenav behavior against the baseline.
 - [x] Record remaining legacy Material work: none in application source.
 - [x] Record the verified working tree and update the index status.
-- [ ] Record the user's Angular 15 commit as the final phase checkpoint.
+- [x] Record the user's Angular 15 commit as the final phase checkpoint.
 
 ## User Commit Handoff
 
 - [x] Set status to Awaiting User Commit and summarize changes, checks, and blockers.
 - [x] Stop for the user to review and make the Git commit; do not commit for them.
-- [ ] After the user confirms the commit, record it and mark this phase Complete.
-- [ ] Wait for explicit user authorization before starting the next phase.
+- [x] After the user confirms the commit, record it and mark this phase Complete.
+- [x] Wait for explicit user authorization before starting the next phase.
 
-User commit: Pending
+User commit: 3042d02649dae3b389b4f8cc4dd5eb5ba3706ca0 (`phase15`)
 
 ## Execution Log
 
@@ -51,7 +51,7 @@ User commit: Pending
 	Angular/compiler 15.2.10, CLI/build 15.2.11, Material/CDK 15.2.9,
 	Angular ESLint 15.2.1, TypeScript 4.9.5, Node typings 16.18.11,
 	RxJS 7.8.2, Zone.js 0.11.8. Jenkins retains the same pinned runtime.
-- Starting commit / verified checkpoint: 3046258d0a2e5fecdd908dd426a39b1aa4743f49 / Pending
+- Starting commit / verified checkpoint: 3046258d0a2e5fecdd908dd426a39b1aa4743f49 / 3042d02649dae3b389b4f8cc4dd5eb5ba3706ca0
 - Commands and results: Official core/CLI/ESLint update completed, then Material
 	update and MDC generator completed. Unit tests validated each intermediate
 	checkpoint. Final clean install, production build, lint, 11 unit tests, and

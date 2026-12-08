@@ -88,6 +88,25 @@ test('empty API results finish loading', async ({ page }) => {
   await expect(page.locator('mat-sidenav mat-expansion-panel')).toHaveCount(0);
 });
 
+test('loading overlay stays visible until the API responds', async ({ page }) => {
+  await mockApi(page);
+  let releaseResponse;
+  const pendingResponse = new Promise(resolve => { releaseResponse = resolve; });
+  await page.route('**/api/skateparks', async route => {
+    await pendingResponse;
+    await route.fulfill({ json: {} });
+  });
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.overlay')).toBeVisible();
+    await expect(page.locator('mat-progress-spinner')).toBeVisible();
+  } finally {
+    releaseResponse();
+  }
+  await expect(page.locator('.overlay')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Velkommen!' })).toBeVisible();
+});
+
 test('API failures finish loading without unhandled exceptions', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));

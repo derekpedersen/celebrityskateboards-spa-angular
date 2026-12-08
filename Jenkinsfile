@@ -61,7 +61,7 @@ pipeline {
         stage('Browser Smoke') {
             steps {
                 dir('/root/workspace/celebrityskateboards-spa-angular') {
-                    runWithPinnedNode('CI=true npm run smoke')
+                    runWithPinnedNode('CI=true npm run e2e')
                 }
             }
         }
