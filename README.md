@@ -49,8 +49,14 @@ Smoke tests start a server on port 4201 and mock APIs for desktop/mobile checks;
 that port must be free. No Playwright browser download or backend is needed.
 Screenshots and failure traces go to ignored `test-results/`.
 
-Jenkins agents require Bash, nvm at `$HOME/.nvm`, Node/npm download access,
-installed Chrome, and Docker. Verify the pipeline on the actual agent.
+Jenkins agents require Bash, curl, `sha256sum`, tar/xz, an installed Chrome or
+`chrome-headless-shell`, and Docker. CI reuses Node/npm only when both match
+the pinned versions; otherwise it downloads a verified Linux x64 or arm64 Node
+archive into the job workspace. Update the reviewed checksums in
+`scripts/ci-node.sh` and the setup test fixture when changing the Node pin.
+CI honors `CHROME_BIN` or
+detects Chrome and then `chrome-headless-shell`. Verify browser compatibility,
+install-script policy, and the pipeline on the actual agent.
 The `main` pipeline publishes and deploys; use an isolated environment and
 operator approval for deployment verification.
 Run `npm run docker:build` and serve the image on port 8080 to verify Nginx

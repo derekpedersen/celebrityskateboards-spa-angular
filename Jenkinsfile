@@ -1,16 +1,9 @@
-def runWithPinnedNode(String command) {
+def runWithPinnedNode(String command, boolean needsBrowser = false) {
+    def browserSetup = needsBrowser ? 'source scripts/ci-chrome.sh' : ''
     sh """#!/usr/bin/env bash
 set -euo pipefail
-export NVM_DIR="\$HOME/.nvm"
-if [[ ! -s "\$NVM_DIR/nvm.sh" ]]; then
-    printf 'Install nvm on the Jenkins agent before running this pipeline.\\n' >&2
-    exit 1
-fi
-source "\$NVM_DIR/nvm.sh" --no-use
-nvm install
-nvm use
-node -e "const assert = require('assert'); const engines = require('./package.json').engines; assert.strictEqual(process.versions.node, engines.node);"
-[[ "\$(npm --version)" == "\$(node -p \"require('./package.json').engines.npm\")" ]]
+source scripts/ci-node.sh
+${browserSetup}
 ${command}
 """
 }
@@ -33,7 +26,7 @@ pipeline {
         stage('Dependencies') {
             steps{
                 dir('/root/workspace/celebrityskateboards-spa-angular') {
-                    runWithPinnedNode('npm ci')
+                    runWithPinnedNode('node --test .test/ci-node.test.js && npm ci')
                 }
             }
         }
@@ -54,14 +47,14 @@ pipeline {
         stage('Test') {
             steps {
                 dir('/root/workspace/celebrityskateboards-spa-angular') {
-                    runWithPinnedNode('npm test')
+                    runWithPinnedNode('npm test', true)
                 }
             }
         }
         stage('Browser Smoke') {
             steps {
                 dir('/root/workspace/celebrityskateboards-spa-angular') {
-                    runWithPinnedNode('CI=true npm run e2e')
+                    runWithPinnedNode('CI=true npm run e2e', true)
                 }
             }
         }

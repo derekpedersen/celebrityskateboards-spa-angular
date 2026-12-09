@@ -81,9 +81,14 @@ User commit: Pending
 	dynamic bootstrap and animations, and unsupported ESLint 9 in separately
 	validated work. Assess strict types/templates, OnPush, standalone, and
 	zoneless separately; none were enabled by this upgrade.
-- External checks: Docker CLI unavailable; Docker/Nginx, actual Jenkins,
-	staging, live API/media, Safari/Firefox, and physical-device checks not run.
+- External checks: Docker CLI unavailable; Docker/Nginx, staging, Safari/Firefox,
+	and physical-device checks not run. Jenkins has not passed on the actual agent.
 	Production rollback procedure below is documented but unexecuted.
+- Jenkins feature-branch execution reached Dependencies but failed because
+	`$HOME/.nvm/nvm.sh` was unavailable. The pipeline now checks the installed
+	Node/npm versions and otherwise installs the checksum-verified pinned Linux
+	runtime in its workspace; Chrome detection includes `chrome-headless-shell`.
+	A new feature-branch run is required to verify these changes on the agent.
 - Maintenance: project maintainer reviews dependency updates and `npm audit`
 	monthly and promptly on security advisories; track Angular support and plan
 	the next supported major before the current major reaches end of support.
