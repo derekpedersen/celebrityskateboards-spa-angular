@@ -5,15 +5,13 @@
 
 [CelebritySkateboards.com](https://celebrityskateboards.com) is a Single Page Application (SPA) written in [Angular](https://angular.io).
 
-## Phase 21 Setup
+## Phase 22 Setup
 
-The migration baseline uses Angular 21.2.27, Node 20.20.2, and npm 10.8.2.
-Angular 21 is an intermediate target; Node 20 is unsupported. Do not deploy this
-intermediate runtime. See the [Angular Update Tracker](docs/angular-update/README.md).
+The project uses Angular 22.3.2, Node 24.23.0, npm 11.21.3, and TypeScript
+6.0.3. See the [Angular Update Tracker](docs/angular-update/README.md) for
+the remaining deployment checks.
 
-The project uses TypeScript 5.9.3. In VS Code, select the workspace TypeScript
-version when editing this legacy phase; newer editor compilers may report
-deprecations that do not apply to the project's supported compiler.
+In VS Code, select the workspace TypeScript version when editing the project.
 
 Install nvm, then run:
 
@@ -28,14 +26,15 @@ Use the local CLI with `npm run ng -- <command>`, not a global latest CLI.
 The app retains NgModule bootstrap and explicitly provides Zone-based change
 detection. Generated components default to non-standalone SCSS components;
 standalone and zoneless conversion are separate work.
-Angular 21's published browser support uses the widely available Baseline of
-2025-10-20. The existing Browserslist query can include older or additional
+Angular 22's published browser support uses the widely available Baseline of
+2026-05-07. The existing Browserslist query can include older or additional
 browsers; it does not guarantee Angular support for them. The automated
 desktop/mobile suite currently tests Chrome only, not Safari or Firefox.
-The repository's `.npmrc` sets `omit=peer` so the Angular builder's unused
-optional Protractor peer is not installed. npm still resolves and checks peer
-compatibility; required tooling is explicitly declared. Revisit this setting
-when upgrading the builder. Optional peer metadata can remain in the lockfile.
+npm 11 warns about dependency install scripts not covered by an `allowScripts`
+policy. Review them with `npm install-scripts ls`; unapproved scripts may be
+skipped. Validate the install and build on each CI platform before approving
+specific scripts. The former Protractor peer-omission workaround is no longer
+needed with the Angular 22 builder.
 Run `npm start` for http://localhost:4200/ with the configured API proxy.
 The backend must be running for real data. The start command binds all interfaces;
 use it only on a trusted local network. The application builder uses its normal
@@ -52,6 +51,8 @@ Screenshots and failure traces go to ignored `test-results/`.
 
 Jenkins agents require Bash, nvm at `$HOME/.nvm`, Node/npm download access,
 installed Chrome, and Docker. Verify the pipeline on the actual agent.
+The `main` pipeline publishes and deploys; use an isolated environment and
+operator approval for deployment verification.
 Run `npm run docker:build` and serve the image on port 8080 to verify Nginx
 nested-route reloads; development-server smoke tests do not prove container serving.
 

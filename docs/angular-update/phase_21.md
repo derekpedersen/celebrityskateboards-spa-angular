@@ -1,6 +1,6 @@
 # phase_21: Angular 20 -> 21
 
-Status: Awaiting User Commit
+Status: Complete
 
 ## Goal
 
@@ -33,16 +33,16 @@ Reach Angular 21 with verified change detection and compatible test tooling.
 - [x] Pass local [shared exit gates](README.md#shared-exit-gates); external checks remain deferred.
 - [x] Verify asynchronous UI updates with deterministic browser tests.
 - [x] Record the validated working tree and update the index status.
-- [ ] Record the user's Angular 21 commit as the final checkpoint.
+- [x] Record the user's Angular 21 commit as the final checkpoint.
 
 ## User Commit Handoff
 
 - [x] Set status to Awaiting User Commit and summarize changes, checks, and blockers.
 - [x] Stop for the user to review and make the Git commit; do not commit for them.
-- [ ] After the user confirms the commit, record it and mark this phase Complete.
-- [ ] Wait for explicit user authorization before starting the next phase.
+- [x] After the user confirms the commit, record it and mark this phase Complete.
+- [x] Wait for explicit user authorization before starting the next phase.
 
-User commit: Pending
+User commit: 36615ad306392dbc3edc991954fd9a70e3402dca (`phase21`).
 
 ## Execution Log
 
@@ -50,7 +50,7 @@ User commit: Pending
 	Angular/compiler 21.2.27, CLI/build 21.2.32, Material/CDK 21.2.14,
 	Angular ESLint 21.4.0, TypeScript 5.9.3, Node typings 20.19.43,
 	Zone.js 0.15.1, RxJS 7.8.2, Playwright 1.58.2.
-- Starting commit / verified checkpoint: b43e2bf0a5c59de5bf5b55f15447f683163b7079 / Pending
+- Starting commit / verified checkpoint: b43e2bf0a5c59de5bf5b55f15447f683163b7079 / 36615ad306392dbc3edc991954fd9a70e3402dca
 - Commands and results: Angular 20 baseline passed 12 unit tests including the
 	new asynchronous NgZone rendering test. Official core/CLI/ESLint and Material/CDK
 	migrations completed. Angular 21 unit suite passed 13 tests including async

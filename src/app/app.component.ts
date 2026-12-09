@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatSidenav } from '@angular/material/sidenav';
 import { Skatepark } from './skateparks/skatepark.model';
 import { SkateparkService } from './skateparks/skatepark.service';
@@ -9,6 +9,7 @@ import { States } from './states/state.model';
     selector: 'celebrityskateboards',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppComponent implements OnInit {

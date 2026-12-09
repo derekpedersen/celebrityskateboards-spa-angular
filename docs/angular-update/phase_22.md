@@ -1,6 +1,9 @@
 # phase_22: Angular 21 -> 22
 
-Status: Not Started
+Status: Awaiting User Commit
+
+Local upgrade checks passed; this status is a commit handoff, not deployment
+approval. The external deployment and browser gates below remain open.
 
 ## Goal
 
@@ -8,23 +11,23 @@ Reach the planned supported destination and complete upgrade/deployment document
 
 ## Prerequisites
 
-- [ ] Complete [phase_21](phase_21.md) and record its verified checkpoint.
-- [ ] Confirm Angular 22 is still an appropriate supported destination when executing.
-- [ ] Review the 21 -> 22 update guide and confirm release-specific tasks below.
-- [ ] Record compatible Node/npm, TypeScript, RxJS, Zone.js, and tooling versions.
+- [x] Complete [phase_21](phase_21.md) and record its verified checkpoint.
+- [x] Confirm Angular 22 is an active supported destination as of 2026-12-08.
+- [x] Review the 21 -> 22 update guide and compatibility requirements.
+- [x] Record compatible Node/npm, TypeScript, RxJS, Zone.js, and tooling versions.
 
 ## Required Work
 
-- [ ] Run Angular core/CLI migrations to the latest Angular 22 patch.
-- [ ] Update Material/CDK and compatible Angular ESLint packages using their migrations.
-- [ ] Resolve release-specific API removals and compiler/template/configuration changes.
-- [ ] Recheck third-party package maintenance, peer dependencies, and security findings.
-- [ ] Update the lockfile and pin a supported local/CI runtime.
-- [ ] Update root development, test, build, and deployment documentation to actual commands.
-- [ ] Remove obsolete configuration only after verifying it is no longer consumed.
-- [ ] Review remaining modernization decisions and assign deferred work explicitly.
+- [x] Run Angular core/CLI migrations to the latest Angular 22 patch.
+- [x] Update Material/CDK and compatible Angular ESLint packages using their migrations.
+- [x] Resolve release-specific API removals and compiler/template/configuration changes.
+- [x] Recheck third-party package maintenance, peer dependencies, and security findings.
+- [x] Update the lockfile and pin a supported local/CI runtime.
+- [x] Update root development, test, build, and deployment documentation to actual commands.
+- [x] Remove obsolete configuration only after verifying it is no longer consumed.
+- [x] Review remaining modernization decisions and assign deferred work explicitly.
 - [ ] Validate the deployable image in staging and record production rollback procedures.
-- [ ] Record an ongoing dependency/security review and Angular update cadence.
+- [x] Record an ongoing dependency/security review and Angular update cadence.
 
 ## Optional Modernization
 
@@ -39,7 +42,7 @@ Reach the planned supported destination and complete upgrade/deployment document
 
 ## User Commit Handoff
 
-- [ ] Set status to Awaiting User Commit and summarize changes, checks, and blockers.
+- [x] Set status to Awaiting User Commit and summarize changes, checks, and blockers.
 - [ ] Stop for the user to review and make the Git commit; do not commit for them.
 - [ ] After the user confirms the commit, record it and mark this phase Complete.
 - [ ] Stop after the final phase; further work requires explicit user authorization.
@@ -48,9 +51,54 @@ User commit: Pending
 
 ## Execution Log
 
-- Toolchain and exact package versions: Pending
-- Starting commit / verified checkpoint: Pending / Pending
-- Commands and results: Pending
-- Blockers and decisions: None recorded
-- Optional work completed or deferred: Pending
-- Staging result / deployment and rollback notes: Pending
+- Installed: Node 24.23.0 / npm 11.21.3; Angular/compiler 22.3.2,
+	CLI/build 22.3.0, Material/CDK 22.3.2, Angular ESLint 22.8.0,
+	TypeScript 6.0.3, RxJS 7.8.2, Zone.js 0.15.1.
+- Starting commit / verified checkpoint: 36615ad306392dbc3edc991954fd9a70e3402dca / Pending
+- Migrations: `ng update @angular/core@22.3.2 @angular/cli@22.3.0
+	@angular-eslint/schematics@22.8.0 --allow-dirty`, then `ng update
+	@angular/material@22.3.2 @angular/cdk@22.3.2 --allow-dirty`. Angular's
+	updater internally used a forced transitional install; the final clean npm
+	install and strict peer check did not use force or legacy peer resolution.
+- Local checks: normal `npm ci --no-audit`, then `npm ci --no-audit
+	--strict-peer-deps` and `npm ls --depth=0`; production build (822.33 kB
+	initial, 163.66 kB estimated transfer); lint; 13 ChromeHeadless unit tests;
+	8 Chrome desktop/mobile Playwright tests; component generation dry run;
+	locked Node engine, Zone bootstrap, and browser artifact checks passed.
+- Audit: 10 findings (7 moderate, 3 high, 0 critical). High findings include
+	the build toolchain's `http-proxy-middleware` and transitive `tmp`. npm's
+	suggested builder fix is a major downgrade; do not apply it blindly. Review
+	the advisory details and available compatible fixes before deployment.
+- npm 11 lists six unreviewed install-script package/version entries; scripts
+	may be skipped. The local build/tests passed, but the Jenkins platform and its
+	script policy need their own validation; do not approve scripts wholesale.
+- Preserved behavior: migration added eager change detection, XHR, and a safe
+	navigation compatibility wrapper. Zone remains explicit. TypeScript strict
+	mode and strict templates remain disabled; the migration's incompatible
+	extended-diagnostics configuration was removed. ESLint uses flat config and
+	retains the intentional standalone, inject, and OnPush rule exceptions.
+- Deferred: migrate deprecated Webpack Karma/dev-server builders, deprecated
+	dynamic bootstrap and animations, and unsupported ESLint 9 in separately
+	validated work. Assess strict types/templates, OnPush, standalone, and
+	zoneless separately; none were enabled by this upgrade.
+- External checks: Docker CLI unavailable; Docker/Nginx, actual Jenkins,
+	staging, live API/media, Safari/Firefox, and physical-device checks not run.
+	Production rollback procedure below is documented but unexecuted.
+- Maintenance: project maintainer reviews dependency updates and `npm audit`
+	monthly and promptly on security advisories; track Angular support and plan
+	the next supported major before the current major reaches end of support.
+
+## Deployment Boundary
+
+The chart defaults to production hostnames and `npm run deploy` deploys the
+`celebrityskateboards` release. Do not treat it as staging or execute it for this
+migration. Staging requires an isolated namespace/release and non-production
+values, including an independently verified image tag and ingress configuration.
+
+Before a production deployment, record the active Kubernetes context/namespace,
+`helm history celebrityskateboards -n <namespace>`, the last verified revision,
+and the exact available image tag/digest. If rollback is needed, use the
+operator-approved `helm rollback celebrityskateboards <revision> -n <namespace>`
+and verify rollout, homepage, API, assets, and nested route reloads. This is an
+unexecuted procedure; environment-specific permissions, image retention and
+rollback behavior must be verified by the operator.

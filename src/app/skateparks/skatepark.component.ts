@@ -1,4 +1,4 @@
-import { Component, Pipe, Input, PipeTransform, OnInit } from '@angular/core';
+import { Component, Pipe, Input, PipeTransform, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 
 import { Skatepark } from './skatepark.model';
@@ -10,6 +10,7 @@ import { SkateparkService } from './skatepark.service';
     selector: 'skatepark',
     templateUrl: './skatepark.component.html',
     styleUrls: ['./skatepark.style.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

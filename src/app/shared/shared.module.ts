@@ -2,7 +2,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { NgModule, ModuleWithProviders } from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CommonModule } from '@angular/common';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 import { ApiService } from '../api/api.service';
 import { SkateparkService } from '../skateparks/skatepark.service';
@@ -49,7 +49,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
         MatProgressBarModule], providers: [
         ApiService,
         SkateparkService,
-        provideHttpClient(withInterceptorsFromDi())
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
     ] })
 
 export class SharedModule {

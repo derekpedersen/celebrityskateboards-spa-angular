@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { SkateparkService } from '../skateparks/skatepark.service';
 import { States } from './state.model';
@@ -8,6 +8,7 @@ import { States } from './state.model';
     selector: 'states',
     templateUrl: './states.component.html',
     styleUrls: ['./states.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class StatesComponent implements OnInit {
