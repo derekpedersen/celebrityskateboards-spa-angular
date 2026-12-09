@@ -5,13 +5,13 @@
 
 [CelebritySkateboards.com](https://celebrityskateboards.com) is a Single Page Application (SPA) written in [Angular](https://angular.io).
 
-## Phase 20 Setup
+## Phase 21 Setup
 
-The temporary migration baseline uses Angular 20.3.36, Node 20.20.2, and npm
-10.8.2. Angular 20 and Node 20 are unsupported; do not deploy this intermediate
-baseline. See the [Angular Update Tracker](docs/angular-update/README.md).
+The migration baseline uses Angular 21.2.27, Node 20.20.2, and npm 10.8.2.
+Angular 21 is an intermediate target; Node 20 is unsupported. Do not deploy this
+intermediate runtime. See the [Angular Update Tracker](docs/angular-update/README.md).
 
-The project uses TypeScript 5.8.3. In VS Code, select the workspace TypeScript
+The project uses TypeScript 5.9.3. In VS Code, select the workspace TypeScript
 version when editing this legacy phase; newer editor compilers may report
 deprecations that do not apply to the project's supported compiler.
 
@@ -25,10 +25,11 @@ npm ci
 ```
 
 Use the local CLI with `npm run ng -- <command>`, not a global latest CLI.
-The app retains NgModule bootstrap. Generated components default to
-non-standalone SCSS components; standalone conversion is separate work.
-Angular 20's published browser support uses the widely available Baseline of
-2025-04-30. The existing Browserslist query can include older or additional
+The app retains NgModule bootstrap and explicitly provides Zone-based change
+detection. Generated components default to non-standalone SCSS components;
+standalone and zoneless conversion are separate work.
+Angular 21's published browser support uses the widely available Baseline of
+2025-10-20. The existing Browserslist query can include older or additional
 browsers; it does not guarantee Angular support for them. The automated
 desktop/mobile suite currently tests Chrome only, not Safari or Firefox.
 The repository's `.npmrc` sets `omit=peer` so the Angular builder's unused

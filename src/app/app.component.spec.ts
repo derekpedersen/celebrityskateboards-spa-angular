@@ -1,6 +1,6 @@
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { AppComponent } from './app.component';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { NgZone, NO_ERRORS_SCHEMA, provideZoneChangeDetection } from '@angular/core';
 import { Subject } from 'rxjs';
 import { SkateparkService } from './skateparks/skatepark.service';
 import { States } from './states/state.model';
@@ -16,7 +16,7 @@ describe('AppComponent', () => {
       declarations: [
         AppComponent
       ],
-      providers: [{
+      providers: [provideZoneChangeDetection(), {
         provide: SkateparkService,
         useValue: { getSkateparksGroupedByState: () => response }
       }],
@@ -54,6 +54,20 @@ describe('AppComponent', () => {
     response.error('Unable to load skateparks');
     fixture.detectChanges();
     expect(fixture.componentInstance.errorMessage).toBe('Unable to load skateparks');
+    expect(fixture.componentInstance.isLoading).toBeFalse();
+    expect(fixture.nativeElement.querySelector('.overlay')).toBeNull();
+  });
+
+  it('updates the loading view after an asynchronous response inside NgZone', async () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.autoDetectChanges();
+    expect(fixture.nativeElement.querySelector('.overlay')).toBeTruthy();
+    const zone = TestBed.inject(NgZone);
+    await zone.run(() => Promise.resolve().then(() => {
+      expect(NgZone.isInAngularZone()).toBeTrue();
+      response.next(new Map());
+    }));
+    await fixture.whenStable();
     expect(fixture.componentInstance.isLoading).toBeFalse();
     expect(fixture.nativeElement.querySelector('.overlay')).toBeNull();
   });

@@ -1,6 +1,6 @@
 # phase_20: Angular 19 -> 20
 
-Status: Awaiting User Commit
+Status: Complete
 
 ## Goal
 
@@ -33,16 +33,16 @@ Reach Angular 20 and align browser support and deprecated API usage with its req
 - [x] Record Angular's browser baseline and Chrome desktop/mobile test coverage.
 - [ ] Verify Safari and Firefox on representative devices; not available in this local run.
 - [x] Record the validated working tree and update the index status.
-- [ ] Record the user's Angular 20 commit as the final checkpoint.
+- [x] Record the user's Angular 20 commit as the final checkpoint.
 
 ## User Commit Handoff
 
 - [x] Set status to Awaiting User Commit and summarize changes, checks, and blockers.
 - [x] Stop for the user to review and make the Git commit; do not commit for them.
-- [ ] After the user confirms the commit, record it and mark this phase Complete.
-- [ ] Wait for explicit user authorization before starting the next phase.
+- [x] After the user confirms the commit, record it and mark this phase Complete.
+- [x] Wait for explicit user authorization before starting the next phase.
 
-User commit: Pending
+User commit: b43e2bf0a5c59de5bf5b55f15447f683163b7079 (`phase20`).
 
 ## Execution Log
 
@@ -50,7 +50,7 @@ User commit: Pending
 	Angular/compiler 20.3.36, CLI/build 20.3.43, Material/CDK 20.2.14,
 	Angular ESLint 20.7.0, TypeScript 5.8.3, Zone.js 0.15.1,
 	RxJS 7.8.2, TypeScript-ESLint 8.75.0, ESLint 9.39.5, Playwright 1.58.2.
-- Starting commit / verified checkpoint: e26c8e1509c0780501cbebe9081f3508465b57f3 / Pending
+- Starting commit / verified checkpoint: e26c8e1509c0780501cbebe9081f3508465b57f3 / b43e2bf0a5c59de5bf5b55f15447f683163b7079
 - Commands and results: Official core/CLI/ESLint and Material/CDK migrations
 	completed. Normal clean install, dependency check, build, lint, 11 unit tests,
 	8 Chrome desktop/mobile browser tests, and an NgModule/SCSS generation dry run pass.

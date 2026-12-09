@@ -1,7 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { StatesComponent } from './states.component';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { NO_ERRORS_SCHEMA, provideZoneChangeDetection } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { of, Subject } from 'rxjs';
@@ -23,6 +23,7 @@ describe('StatesComponent', () => {
       declarations: [ StatesComponent ],
       imports: [SharedModule, RouterTestingModule],
       providers: [
+        provideZoneChangeDetection(),
         { provide: ActivatedRoute, useValue: { params: of({ state: 'Washington' }) } },
         { provide: SkateparkService, useValue: service }
       ],
