@@ -61,7 +61,7 @@ export class SkateparkComponent implements OnInit {
 export class Safe implements PipeTransform {
     constructor(private sanitizer: DomSanitizer) { }
 
-    transform(style: string) {
-        return this.sanitizer.bypassSecurityTrustHtml(style);
+    transform(style: string | null | undefined) {
+        return style == null ? null : this.sanitizer.bypassSecurityTrustHtml(style);
     }
 }

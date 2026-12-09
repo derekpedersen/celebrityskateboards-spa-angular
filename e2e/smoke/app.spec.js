@@ -1,5 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const path = require('path');
+const proxy = require('../../proxy.config.json');
 
 async function captureMaterial(page, name) {
   const filename = `${test.info().project.name}-${name}.png`;
@@ -14,11 +15,15 @@ const park = {
   name: 'Baseline Park',
   description: 'Phase 13 fixture',
   address: { state: 'Washington', city: 'Seattle' },
-  album: { images: [] }
+  album: { images: [{ link: 'https://images.example.test/park.png', description: '' }] }
 };
 
 async function mockApi(page, mode = 'success') {
   await page.route('https://www.youtube.com/**', route => route.fulfill({ body: '' }));
+  await page.route('https://images.example.test/**', route => route.fulfill({
+    contentType: 'image/png',
+    body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/aZkAAAAASUVORK5CYII=', 'base64')
+  }));
   await page.route('**/api/**', async route => {
     if (mode === 'failure') {
       await route.fulfill({ status: 500, json: { message: 'Fixture API failure' } });
@@ -70,13 +75,23 @@ test('homepage, sidenav, state, city, park, and route reload', async ({ page }) 
   await expect(page).toHaveURL(/\/skateparks\/Washington$/);
   await page.goto('/skateparks/Washington/Seattle');
   await expect(page.getByRole('menuitem', { name: 'Baseline Park' })).toBeVisible();
+  const imageRequest = page.waitForRequest('https://images.example.test/park.png');
   await page.getByRole('menuitem', { name: 'Baseline Park' }).click();
   await expect(page).toHaveURL(/\/skateparks\/Washington\/Seattle\/Baseline%20Park$/);
   await expect(page.locator('skatepark mat-card-title')).toHaveText('Baseline Park');
+  await expect(page.locator('skatepark mat-card-actions .content-image')).toBeEmpty();
+  expect((await imageRequest).headers().referer).toBeUndefined();
   await page.reload();
   await expect(page.locator('skatepark mat-card-title')).toHaveText('Baseline Park');
   await captureMaterial(page, 'park');
   expect(errors).toEqual([]);
+});
+
+test('development proxy matches nested API routes', () => {
+  const paths = ['/api/skateparks', '/api/skateparks/AK/Girdwood/Girdwood%20Skatepark'];
+  for (const pathname of paths) {
+    expect(Object.keys(proxy).some(context => pathname.startsWith(context))).toBe(true);
+  }
 });
 
 test('empty API results finish loading', async ({ page }) => {
