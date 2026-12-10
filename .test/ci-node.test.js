@@ -10,7 +10,7 @@ const helper = path.join(root, 'scripts', 'ci-node.sh');
 const chromeHelper = path.join(root, 'scripts', 'ci-chrome.sh');
 const version = fs.readFileSync(path.join(root, '.nvmrc'), 'utf8').trim();
 const engines = require('../package.json').engines;
-const checksum = '2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369';
+const checksum = '87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a';
 
 function executable(filename, content) {
   fs.writeFileSync(filename, `#!/bin/bash\n${content}\n`, { mode: 0o755 });
@@ -32,7 +32,7 @@ function fixture(testContext) {
   executable(path.join(bin, 'uname'), 'if [[ "$1" == -s ]]; then echo Linux; else echo x86_64; fi');
   executable(path.join(bin, 'curl'), 'printf x > "$5"\nprintf "curl\\n" >> "$CI_TEST_LOG"');
   executable(path.join(bin, 'sha256sum'), `read -r digest filename\n[[ "$digest" == "${checksum}" && -f "$filename" && "\${BAD_CHECKSUM:-0}" != 1 ]]`);
-  executable(path.join(bin, 'tar'), 'printf "tar\\n" >> "$CI_TEST_LOG"\ndestination="${@: -1}"\nmkdir -p "$destination/bin"\ncp "$CI_TEST_RUNTIME/node" "$CI_TEST_RUNTIME/npm" "$destination/bin/"');
+  executable(path.join(bin, 'tar'), '[[ "$1" == -xzf && "$2" == *.tar.gz ]] || exit 1\nprintf "tar\\n" >> "$CI_TEST_LOG"\ndestination="${@: -1}"\nmkdir -p "$destination/bin"\ncp "$CI_TEST_RUNTIME/node" "$CI_TEST_RUNTIME/npm" "$destination/bin/"');
   const env = {
     ...process.env,
     PATH: `${bin}:/usr/bin:/bin`,
@@ -60,7 +60,7 @@ test('reuses an exact installed Node and npm without downloading', context => {
   assert.equal(fs.existsSync(data.env.CI_TEST_LOG), false);
 });
 
-test('installs a verified runtime once and reuses the cache', context => {
+test('installs a verified gzip runtime once and reuses the cache', context => {
   const data = fixture(context);
   const first = runHelper(data, { BAD_SYSTEM_NODE: '1' });
   assert.equal(first.status, 0, first.stderr);

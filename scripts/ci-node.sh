@@ -25,8 +25,8 @@ ci_setup_node() {
         *) printf 'Unsupported Node installation architecture: %s\n' "$(uname -m)" >&2; return 1 ;;
     esac
     case "$ci_node_version:$ci_node_arch" in
-        24.23.0:x64) ci_node_checksum=2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369 ;;
-        24.23.0:arm64) ci_node_checksum=2887a787e600588c0bac69748f8544b5627aff1e6957634225e6f59940297d7b ;;
+        24.23.0:x64) ci_node_checksum=87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a ;;
+        24.23.0:arm64) ci_node_checksum=bf65da170e4379961830989f2ae8e56cc537797ff836568da955ea66a267a7fd ;;
         *) printf 'No verified Node checksum for %s (%s).\n' "$ci_node_version" "$ci_node_arch" >&2; return 1 ;;
     esac
     if [[ -z "${WORKSPACE:-}" ]]; then
@@ -47,11 +47,11 @@ ci_setup_node() {
 
     mkdir -p "$WORKSPACE/.ci-node"
     ci_node_tmp="$(mktemp -d "$WORKSPACE/.ci-node/download.XXXXXXXX")"
-    ci_node_archive="node-v${ci_node_version}-linux-${ci_node_arch}.tar.xz"
+    ci_node_archive="node-v${ci_node_version}-linux-${ci_node_arch}.tar.gz"
     if ! curl -fsSL --retry 2 -o "$ci_node_tmp/$ci_node_archive" "https://nodejs.org/dist/v${ci_node_version}/${ci_node_archive}" ||
         ! (cd "$ci_node_tmp" && printf '%s  %s\n' "$ci_node_checksum" "$ci_node_archive" | sha256sum -c -) ||
         ! mkdir "$ci_node_tmp/runtime" ||
-        ! tar -xJf "$ci_node_tmp/$ci_node_archive" --strip-components=1 -C "$ci_node_tmp/runtime"; then
+        ! tar -xzf "$ci_node_tmp/$ci_node_archive" --strip-components=1 -C "$ci_node_tmp/runtime"; then
         rm -rf "$ci_node_tmp"
         printf 'Could not download or verify the pinned Node runtime.\n' >&2
         return 1

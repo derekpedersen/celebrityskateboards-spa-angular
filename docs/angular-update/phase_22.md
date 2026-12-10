@@ -89,6 +89,11 @@ User commit: Pending
 	Node/npm versions and otherwise installs the checksum-verified pinned Linux
 	runtime in its workspace; Chrome detection includes `chrome-headless-shell`.
 	A new feature-branch run is required to verify these changes on the agent.
+- The next Jenkins run verified the Node download checksum but failed during
+	extraction because the agent lacks `xz`. The bootstrap now uses the official
+	`.tar.gz` archives with reviewed SHA-256 pins for Linux x64 and arm64,
+	avoiding the xz dependency. Bootstrap tests require gzip extraction; a new
+	Jenkins run is still required to validate the actual agent.
 - Maintenance: project maintainer reviews dependency updates and `npm audit`
 	monthly and promptly on security advisories; track Angular support and plan
 	the next supported major before the current major reaches end of support.
