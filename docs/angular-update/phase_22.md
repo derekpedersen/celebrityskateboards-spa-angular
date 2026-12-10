@@ -101,6 +101,25 @@ User commit: Pending
 	The pipeline now limits Angular to one build worker without disabling
 	production optimizations. Rerun on the agent; if memory remains insufficient,
 	raise the limit in the external agent template after checking cluster capacity.
+- Jenkins run at `6491541e497f0ddeaae247a4b75cf9fcb6cbef96` again passed
+	Dependencies but OOM-killed `jnlp` during Build with one Angular worker.
+	The pipeline additionally sets `GOMAXPROCS=1` to limit esbuild's Go execution
+	parallelism. This is a memory-reduction experiment, not a verified fit within
+	768 MiB; another agent run is required. If it still fails, increase agent
+	memory or isolate compilation from Jenkins Java in the external pod template,
+	with adequate node capacity. Production optimizations remain enabled.
+- Further memory tuning: inspected the application builder's compilation
+	factory and disabled its separate TypeScript worker with
+	`NG_BUILD_PARALLEL_TS=0`. The Build stage additionally sets
+	`NODE_OPTIONS='--max-old-space-size=256 --max-semi-space-size=4'`.
+	AOT, type checking, and production optimizations remain enabled. With Angular
+	cache cleared before each run, the previous concurrency-only settings reported
+	874,913,792 bytes maximum RSS (~834 MiB); the new settings reported
+	544,018,432 bytes (~519 MiB), about 38% lower, with identical bundle hashes.
+	Elapsed times were 13.28s and 15.12s. An intermediate 320 MiB old-space cap
+	without the smaller young generation only reached ~794 MiB. Measurements
+	use macOS `time -l`, not aggregate Linux cgroup memory; the actual Jenkins
+	768 MiB container fit is still unverified. Heap limits apply only to Build.
 - Maintenance: project maintainer reviews dependency updates and `npm audit`
 	monthly and promptly on security advisories; track Angular support and plan
 	the next supported major before the current major reaches end of support.

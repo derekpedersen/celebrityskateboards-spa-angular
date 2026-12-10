@@ -17,6 +17,7 @@ pipeline {
     }
     environment {
         NG_BUILD_MAX_WORKERS = '1'
+        GOMAXPROCS = '1'
     }
     stages {
         stage('Checkout') {
@@ -34,6 +35,10 @@ pipeline {
             }
         }
         stage('Build') {
+            environment {
+                NG_BUILD_PARALLEL_TS = '0'
+                NODE_OPTIONS = '--max-old-space-size=256 --max-semi-space-size=4'
+            }
             steps{
                 dir('/root/workspace/celebrityskateboards-spa-angular') {
                     runWithPinnedNode('npm run build')

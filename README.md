@@ -57,11 +57,20 @@ archive into the job workspace. Update the reviewed checksums in
 CI honors `CHROME_BIN` or
 detects Chrome and then `chrome-headless-shell`. Verify browser compatibility,
 install-script policy, and the pipeline on the actual agent.
-Jenkins limits Angular builds to one worker with `NG_BUILD_MAX_WORKERS=1` to
-reduce peak memory use. The current agent's 768 MiB container limit has caused
-an `OOMKilled` termination during production compilation. This limit covers
-Jenkins Java, Node, and their child processes together; one worker does not
-guarantee the build fits. If it still exceeds the limit, provision more memory
+Jenkins limits Angular builds to one worker with `NG_BUILD_MAX_WORKERS=1` and
+esbuild's Go execution parallelism with `GOMAXPROCS=1` to reduce concurrency.
+The current agent's 768 MiB container limit caused an `OOMKilled` termination
+even with one Angular worker. This limit covers Jenkins Java, Node, and their
+child processes together; concurrency limits do not guarantee the build fits.
+The Build stage also uses in-process AOT compilation (`NG_BUILD_PARALLEL_TS=0`)
+and `NODE_OPTIONS='--max-old-space-size=256 --max-semi-space-size=4'` to reduce
+V8 heap growth. Cold local production builds reported about 519 MiB peak RSS
+with these settings versus 834 MiB with the previous concurrency-only settings,
+with identical output bundle hashes. These macOS measurements do not include
+the aggregate Linux container usage; rerun Jenkins to verify the 768 MiB budget.
+The V8 limits are not total-process memory caps and may need revisiting as the
+application or toolchain grows. They apply only to Build, not browser tests.
+If it still exceeds the limit, provision more memory
 in the external Jenkins Kubernetes agent template and verify cluster capacity.
 The `main` pipeline publishes and deploys; use an isolated environment and
 operator approval for deployment verification.
