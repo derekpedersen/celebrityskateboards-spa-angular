@@ -94,6 +94,13 @@ User commit: Pending
 	`.tar.gz` archives with reviewed SHA-256 pins for Linux x64 and arm64,
 	avoiding the xz dependency. Bootstrap tests require gzip extraction; a new
 	Jenkins run is still required to validate the actual agent.
+- Jenkins run at `edfb29a7e990b08f28a6e6d231bd1595e5ed006a` successfully
+	installed pinned Node/npm, passed all nine bootstrap tests, and completed
+	`npm ci`. Production compilation then caused Kubernetes to terminate the
+	`jnlp` container with `OOMKilled` (exit 137) under its 768 MiB memory limit.
+	The pipeline now limits Angular to one build worker without disabling
+	production optimizations. Rerun on the agent; if memory remains insufficient,
+	raise the limit in the external agent template after checking cluster capacity.
 - Maintenance: project maintainer reviews dependency updates and `npm audit`
 	monthly and promptly on security advisories; track Angular support and plan
 	the next supported major before the current major reaches end of support.

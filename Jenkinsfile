@@ -15,6 +15,9 @@ pipeline {
     options {
         skipDefaultCheckout true
     }
+    environment {
+        NG_BUILD_MAX_WORKERS = '1'
+    }
     stages {
         stage('Checkout') {
             steps{

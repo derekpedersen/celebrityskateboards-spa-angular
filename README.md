@@ -49,7 +49,7 @@ Smoke tests start a server on port 4201 and mock APIs for desktop/mobile checks;
 that port must be free. No Playwright browser download or backend is needed.
 Screenshots and failure traces go to ignored `test-results/`.
 
-Jenkins agents require Bash, curl, `sha256sum`, tar/xz, an installed Chrome or
+Jenkins agents require Bash, curl, `sha256sum`, tar/gzip, an installed Chrome or
 `chrome-headless-shell`, and Docker. CI reuses Node/npm only when both match
 the pinned versions; otherwise it downloads a verified Linux x64 or arm64 Node
 archive into the job workspace. Update the reviewed checksums in
@@ -57,6 +57,12 @@ archive into the job workspace. Update the reviewed checksums in
 CI honors `CHROME_BIN` or
 detects Chrome and then `chrome-headless-shell`. Verify browser compatibility,
 install-script policy, and the pipeline on the actual agent.
+Jenkins limits Angular builds to one worker with `NG_BUILD_MAX_WORKERS=1` to
+reduce peak memory use. The current agent's 768 MiB container limit has caused
+an `OOMKilled` termination during production compilation. This limit covers
+Jenkins Java, Node, and their child processes together; one worker does not
+guarantee the build fits. If it still exceeds the limit, provision more memory
+in the external Jenkins Kubernetes agent template and verify cluster capacity.
 The `main` pipeline publishes and deploys; use an isolated environment and
 operator approval for deployment verification.
 Run `npm run docker:build` and serve the image on port 8080 to verify Nginx
