@@ -75,9 +75,12 @@ Reducing old space to 192 MiB failed with a V8 heap-out-of-memory error locally;
 do not lower the cap further without revalidating a cold production build.
 The Test stage uses `npm test -- --builder-mode=application --source-map=false`
 to avoid the default Webpack compilation path, with `NG_BUILD_PARALLEL_TS=0`
-and `NODE_OPTIONS='--max-old-space-size=384 --max-semi-space-size=2'`.
+and `NODE_OPTIONS='--max-old-space-size=320 --max-semi-space-size=1'`.
 Coverage stays enabled. A cold local run passed all 13 tests and generated fresh
-LCOV/Cobertura reports for TypeScript sources at about 654 MiB maximum RSS.
+LCOV/Cobertura reports for TypeScript sources at about 610 MiB maximum RSS.
+The previous 384 MiB / 2 MiB settings passed locally but OOM-killed the Jenkins
+agent during test compilation. A 288 MiB / 1 MiB probe also passed locally, but
+did not reduce measured RSS further and required a Chrome launch retry.
 This does not measure combined Node, Chrome, and Jenkins container memory;
 the Test stage still requires verification on the actual agent. The existing
 builder package and local test defaults are unchanged; its deprecation warning

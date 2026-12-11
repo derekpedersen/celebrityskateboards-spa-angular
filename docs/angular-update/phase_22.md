@@ -143,6 +143,18 @@ User commit: Pending
 	defaults. The deprecated builder wrapper remains; package migration is still
 	deferred. Combined Node/Chrome/Java usage and the remaining pipeline stages
 	need another Jenkins run; local RSS is not aggregate Linux cgroup memory.
+- Jenkins run at `84b58d3964ae581405cb84b1c288ae10eb9eb072` again passed
+	Dependencies, Build (74.020s), and Lint. Application-mode Test compilation
+	then OOM-killed `jnlp` (exit 137) before Chrome launched under the unchanged
+	768 MiB limit. Lowered the Test stage to 320 MiB old space / 1 MiB semi-space:
+	a cold local run passed all 13 coverage tests at 639,406,080 bytes maximum RSS
+	(~610 MiB), versus ~654 MiB previously. A 288 MiB / 1 MiB probe also passed
+	all 13 tests but reported 645,070,848 bytes (~615 MiB), with a Chrome capture
+	timeout followed by a successful automatic launch retry. Retained 320 / 1
+	for its additional heap headroom and no observed RSS advantage at 288 / 1;
+	the launch timeout's cause is not established. These are individual macOS
+	runs, not proof of aggregate Linux memory savings or agent fit. Coverage
+	remains enabled; the Test stage still requires another Jenkins verification.
 - Maintenance: project maintainer reviews dependency updates and `npm audit`
 	monthly and promptly on security advisories; track Angular support and plan
 	the next supported major before the current major reaches end of support.
