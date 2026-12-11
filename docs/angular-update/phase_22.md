@@ -120,6 +120,14 @@ User commit: Pending
 	without the smaller young generation only reached ~794 MiB. Measurements
 	use macOS `time -l`, not aggregate Linux cgroup memory; the actual Jenkins
 	768 MiB container fit is still unverified. Heap limits apply only to Build.
+- Additional cold-build probes: 192 MiB old space / 2 MiB semi-space failed
+	with V8 heap exhaustion (exit 134). At 224 MiB / 2 MiB, production compilation
+	passed with unchanged bundle hashes, 515,633,152 bytes maximum RSS (~492 MiB),
+	and 16.04s elapsed. The Build stage now uses this passing configuration,
+	about 41% below the original cold-build RSS and 27 MiB below the 256 / 4
+	configuration. This is a local macOS observation, not a Linux container cap
+	or guaranteed margin for future dependency growth. The user prioritizes lower
+	memory over build speed; actual Jenkins verification remains required.
 - Maintenance: project maintainer reviews dependency updates and `npm audit`
 	monthly and promptly on security advisories; track Angular support and plan
 	the next supported major before the current major reaches end of support.

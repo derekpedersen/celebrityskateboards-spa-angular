@@ -6,8 +6,8 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
-const helper = path.join(root, 'scripts', 'ci-node.sh');
-const chromeHelper = path.join(root, 'scripts', 'ci-chrome.sh');
+const helper = path.join(root, '.ci', 'ci-node.sh');
+const chromeHelper = path.join(root, '.ci', 'ci-chrome.sh');
 const version = fs.readFileSync(path.join(root, '.nvmrc'), 'utf8').trim();
 const engines = require('../package.json').engines;
 const checksum = '87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a';

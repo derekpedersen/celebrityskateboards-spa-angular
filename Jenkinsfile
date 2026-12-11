@@ -1,8 +1,8 @@
 def runWithPinnedNode(String command, boolean needsBrowser = false) {
-    def browserSetup = needsBrowser ? 'source scripts/ci-chrome.sh' : ''
+    def browserSetup = needsBrowser ? 'source .ci/ci-chrome.sh' : ''
     sh """#!/usr/bin/env bash
 set -euo pipefail
-source scripts/ci-node.sh
+source .ci/ci-node.sh
 ${browserSetup}
 ${command}
 """
@@ -37,7 +37,7 @@ pipeline {
         stage('Build') {
             environment {
                 NG_BUILD_PARALLEL_TS = '0'
-                NODE_OPTIONS = '--max-old-space-size=256 --max-semi-space-size=4'
+                NODE_OPTIONS = '--max-old-space-size=224 --max-semi-space-size=2'
             }
             steps{
                 dir('/root/workspace/celebrityskateboards-spa-angular') {
