@@ -55,7 +55,7 @@ pipeline {
         stage('Test') {
             environment {
                 NG_BUILD_PARALLEL_TS = '0'
-                NODE_OPTIONS = '--max-old-space-size=384 --max-semi-space-size=2'
+                NODE_OPTIONS = '--max-old-space-size=288 --max-semi-space-size=1'
             }
             steps {
                 dir('/root/workspace/celebrityskateboards-spa-angular') {
