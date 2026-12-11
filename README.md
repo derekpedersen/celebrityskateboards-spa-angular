@@ -77,9 +77,17 @@ The Test stage uses `npm test -- --builder-mode=application --source-map=false`
 to avoid the default Webpack compilation path, with `NG_BUILD_PARALLEL_TS=0`
 and `NODE_OPTIONS='--max-old-space-size=320 --max-semi-space-size=1'`.
 Coverage stays enabled. A cold local run passed all 13 tests and generated fresh
-LCOV/Cobertura reports for TypeScript sources at about 610 MiB maximum RSS.
+LCOV/Cobertura reports for TypeScript sources at about 581 MiB maximum RSS after
+removing unused Node ambient typings from the browser-test TypeScript program.
+CI sets `KARMA_BUILD_MODE=application` so Karma does not load the unused Webpack
+plugin; local Webpack tests retain that plugin. This plugin change alone did
+not materially lower measured RSS. The Test stage prints its effective V8 heap
+limit and available Linux cgroup memory counters before compilation; cgroup
+peak counters cover the container lifetime, not just the Test stage.
 The previous 384 MiB / 2 MiB settings passed locally but OOM-killed the Jenkins
-agent during test compilation. A 288 MiB / 1 MiB probe also passed locally, but
+agent during test compilation. The original 320 MiB / 1 MiB setup also
+OOM-killed the agent before these configuration changes. A 288 MiB / 1 MiB
+probe also passed locally, but
 did not reduce measured RSS further and required a Chrome launch retry.
 This does not measure combined Node, Chrome, and Jenkins container memory;
 the Test stage still requires verification on the actual agent. The existing

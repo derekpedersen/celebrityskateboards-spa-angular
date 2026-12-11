@@ -54,12 +54,32 @@ pipeline {
         }
         stage('Test') {
             environment {
+                KARMA_BUILD_MODE = 'application'
                 NG_BUILD_PARALLEL_TS = '0'
                 NODE_OPTIONS = '--max-old-space-size=320 --max-semi-space-size=1'
             }
             steps {
                 dir('/root/workspace/celebrityskateboards-spa-angular') {
-                    runWithPinnedNode('npm test -- --builder-mode=application --source-map=false', true)
+                    runWithPinnedNode('''
+node <<'CI_MEMORY'
+const fs = require('node:fs');
+const v8 = require('node:v8');
+console.log('Test V8 heap limit (MiB):', v8.getHeapStatistics().heap_size_limit / 1024 / 1024);
+for (const filename of [
+    '/sys/fs/cgroup/memory.current',
+    '/sys/fs/cgroup/memory.peak',
+    '/sys/fs/cgroup/memory.max',
+    '/sys/fs/cgroup/memory.events',
+    '/sys/fs/cgroup/memory/memory.usage_in_bytes',
+    '/sys/fs/cgroup/memory/memory.limit_in_bytes'
+]) {
+    if (fs.existsSync(filename)) {
+        console.log(filename + ':', fs.readFileSync(filename, 'utf8').trim());
+    }
+}
+CI_MEMORY
+npm test -- --builder-mode=application --source-map=false
+''', true)
                 }
             }
         }

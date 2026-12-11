@@ -155,6 +155,22 @@ User commit: Pending
 	the launch timeout's cause is not established. These are individual macOS
 	runs, not proof of aggregate Linux memory savings or agent fit. Coverage
 	remains enabled; the Test stage still requires another Jenkins verification.
+- Jenkins run at `085ded80e53aa7a9b976e5b14205bb058aec15ad` passed Dependencies,
+	Build (70.983s), and Lint, but again OOM-killed `jnlp` during Test compilation
+	with the 320 / 1 heap settings. Kept all tests, assertions, coverage, and the
+	current heap cap. CI now sets `KARMA_BUILD_MODE=application` so Karma avoids
+	loading the unused Webpack framework/plugin; local Webpack mode is preserved.
+	This change alone passed all 13 tests but reported 641,712,128 bytes maximum
+	RSS (~612 MiB), no material improvement. Browser sources do not use Node
+	globals or imports, so removed the unused `node` ambient types from the test
+	TypeScript configuration. A subsequent cold coverage run passed all 13 tests
+	with unchanged bundle hashes at 609,329,152 bytes maximum RSS (~581 MiB),
+	17.30s elapsed. Individual macOS runs do not establish Linux cgroup fit.
+	Added a Test preflight for the effective V8 heap limit and available cgroup
+	v1/v2 memory counters; the peak counter is container-lifetime, not stage-local.
+	Validated the preflight with present/missing counter fixtures and both Karma
+	configuration modes. Docker is unavailable locally, so the actual 768 MiB
+	container and remaining pipeline stages still require Jenkins verification.
 - Maintenance: project maintainer reviews dependency updates and `npm audit`
 	monthly and promptly on security advisories; track Angular support and plan
 	the next supported major before the current major reaches end of support.
