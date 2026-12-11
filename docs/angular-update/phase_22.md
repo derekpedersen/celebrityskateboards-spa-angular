@@ -128,6 +128,21 @@ User commit: Pending
 	configuration. This is a local macOS observation, not a Linux container cap
 	or guaranteed margin for future dependency growth. The user prioritizes lower
 	memory over build speed; actual Jenkins verification remains required.
+- Jenkins run at `046809b283a209c532d679bebc847fe4ac34fb59` passed Dependencies,
+	production Build (94.795s), and Lint on the unchanged 768 MiB agent. Test then
+	failed with V8 heap exhaustion (exit 134), not a Kubernetes agent OOM kill,
+	during the default Webpack Karma compilation before Chrome launched.
+	A cold local Webpack run also failed at a 384 MiB old-space cap with source
+	maps disabled. CI now selects the installed builder's supported application
+	mode with `--builder-mode=application --source-map=false`, in-process
+	TypeScript compilation, and 384 MiB old space / 2 MiB semi-space. At this
+	heap cap, a cold local application-mode run passed all 13 tests and produced
+	fresh LCOV and Cobertura reports referencing TypeScript sources. Maximum RSS
+	was 685,277,184 bytes (~654 MiB), elapsed 10.70s; a 256 MiB cap failed.
+	Coverage remains enabled, with no new dependencies or change to local test
+	defaults. The deprecated builder wrapper remains; package migration is still
+	deferred. Combined Node/Chrome/Java usage and the remaining pipeline stages
+	need another Jenkins run; local RSS is not aggregate Linux cgroup memory.
 - Maintenance: project maintainer reviews dependency updates and `npm audit`
 	monthly and promptly on security advisories; track Angular support and plan
 	the next supported major before the current major reaches end of support.

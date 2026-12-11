@@ -53,9 +53,13 @@ pipeline {
             }
         }
         stage('Test') {
+            environment {
+                NG_BUILD_PARALLEL_TS = '0'
+                NODE_OPTIONS = '--max-old-space-size=384 --max-semi-space-size=2'
+            }
             steps {
                 dir('/root/workspace/celebrityskateboards-spa-angular') {
-                    runWithPinnedNode('npm test', true)
+                    runWithPinnedNode('npm test -- --builder-mode=application --source-map=false', true)
                 }
             }
         }

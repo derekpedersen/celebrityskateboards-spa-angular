@@ -67,11 +67,21 @@ and `NODE_OPTIONS='--max-old-space-size=224 --max-semi-space-size=2'` to reduce
 V8 heap growth. Cold local production builds reported about 492 MiB peak RSS
 with these settings versus 834 MiB with the previous concurrency-only settings,
 with identical output bundle hashes. These macOS measurements do not include
-the aggregate Linux container usage; rerun Jenkins to verify the 768 MiB budget.
+the aggregate Linux container usage. Jenkins subsequently passed the production
+build on the 768 MiB agent in about 95 seconds, followed by lint.
 The V8 limits are not total-process memory caps and may need revisiting as the
-application or toolchain grows. They apply only to Build, not browser tests.
+application or toolchain grows. These heap settings apply only to Build.
 Reducing old space to 192 MiB failed with a V8 heap-out-of-memory error locally;
 do not lower the cap further without revalidating a cold production build.
+The Test stage uses `npm test -- --builder-mode=application --source-map=false`
+to avoid the default Webpack compilation path, with `NG_BUILD_PARALLEL_TS=0`
+and `NODE_OPTIONS='--max-old-space-size=384 --max-semi-space-size=2'`.
+Coverage stays enabled. A cold local run passed all 13 tests and generated fresh
+LCOV/Cobertura reports for TypeScript sources at about 654 MiB maximum RSS.
+This does not measure combined Node, Chrome, and Jenkins container memory;
+the Test stage still requires verification on the actual agent. The existing
+builder package and local test defaults are unchanged; its deprecation warning
+remains until the deferred builder-package migration.
 If it still exceeds the limit, provision more memory
 in the external Jenkins Kubernetes agent template and verify cluster capacity.
 The `main` pipeline publishes and deploys; use an isolated environment and
