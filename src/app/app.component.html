@@ -1,23 +1,27 @@
 <mat-toolbar class="toolbar">
-    <button mat-icon-button (click)="snav.open()" class="navbutton">
-        <mat-icon>menu</mat-icon>
-    </button>
-    <span routerLink='/' class="title">Celebrity Skateboards</span>
+  <button mat-icon-button (click)="snav.open()" class="navbutton">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span routerLink='/' class="title">Celebrity Skateboards</span>
 </mat-toolbar>
-<mat-sidenav-container fxFlexFill fxLayout="column" (backdropClick)="snav.close()">
-    <mat-sidenav #snav>
-        <mat-accordion>
-            <states [states]="states"></states>
-        </mat-accordion>
-    </mat-sidenav>
-    <mat-sidenav-content>
-        <router-outlet fxFlexFill *ngIf="!isLoading"></router-outlet>
-    </mat-sidenav-content>
+<mat-sidenav-container class="sidenav-layout" (backdropClick)="snav.close()">
+  <mat-sidenav #snav>
+    <mat-accordion>
+      <states [states]="states"></states>
+    </mat-accordion>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    @if (!isLoading) {
+      <router-outlet class="route-outlet"></router-outlet>
+    }
+  </mat-sidenav-content>
 </mat-sidenav-container>
 
-<div class="overlay" *ngIf="isLoading">
+@if (isLoading) {
+  <div class="overlay">
     <div class="center">
-        <mat-progress-spinner diameter=200 mode="indeterminate">
-        </mat-progress-spinner>
+      <mat-progress-spinner diameter=200 mode="indeterminate">
+      </mat-progress-spinner>
     </div>
-</div>
+  </div>
+}
