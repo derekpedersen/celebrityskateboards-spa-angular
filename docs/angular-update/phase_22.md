@@ -169,8 +169,16 @@ User commit: Pending
 	Added a Test preflight for the effective V8 heap limit and available cgroup
 	v1/v2 memory counters; the peak counter is container-lifetime, not stage-local.
 	Validated the preflight with present/missing counter fixtures and both Karma
-	configuration modes. Docker is unavailable locally, so the actual 768 MiB
-	container and remaining pipeline stages still require Jenkins verification.
+	configuration modes. Jenkins run `498492a6f3ce83d581763ab7495f3ee419590b86`
+	reported 356,057,088 bytes current usage and 810,823,680 bytes peak usage
+	against the 805,306,368-byte limit, with 9,885 `memory.max` events. It then
+	OOM-killed `jnlp` during Test compilation. This confirms container peak
+	pressure at or above 768 MiB and weakens the case for further software-only
+	tuning. A cold local 288 MiB application-mode run passed all 13 coverage tests
+	with 589,635,584 bytes maximum RSS (~562 MiB) and retained the Chrome launch;
+	CI now uses this lower heap cap. A larger agent memory limit or stage isolation
+	remains the reliable fallback. Docker is unavailable locally, so the remaining
+	pipeline stages still require Jenkins verification.
 - Maintenance: project maintainer reviews dependency updates and `npm audit`
 	monthly and promptly on security advisories; track Angular support and plan
 	the next supported major before the current major reaches end of support.

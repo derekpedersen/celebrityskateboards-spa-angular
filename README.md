@@ -75,20 +75,16 @@ Reducing old space to 192 MiB failed with a V8 heap-out-of-memory error locally;
 do not lower the cap further without revalidating a cold production build.
 The Test stage uses `npm test -- --builder-mode=application --source-map=false`
 to avoid the default Webpack compilation path, with `NG_BUILD_PARALLEL_TS=0`
-and `NODE_OPTIONS='--max-old-space-size=320 --max-semi-space-size=1'`.
-Coverage stays enabled. A cold local run passed all 13 tests and generated fresh
-LCOV/Cobertura reports for TypeScript sources at about 581 MiB maximum RSS after
-removing unused Node ambient typings from the browser-test TypeScript program.
-CI sets `KARMA_BUILD_MODE=application` so Karma does not load the unused Webpack
-plugin; local Webpack tests retain that plugin. This plugin change alone did
-not materially lower measured RSS. The Test stage prints its effective V8 heap
-limit and available Linux cgroup memory counters before compilation; cgroup
-peak counters cover the container lifetime, not just the Test stage.
-The previous 384 MiB / 2 MiB settings passed locally but OOM-killed the Jenkins
-agent during test compilation. The original 320 MiB / 1 MiB setup also
-OOM-killed the agent before these configuration changes. A 288 MiB / 1 MiB
-probe also passed locally, but
-did not reduce measured RSS further and required a Chrome launch retry.
+and `NODE_OPTIONS='--max-old-space-size=288 --max-semi-space-size=1'`.
+Coverage stays enabled. Cold local runs passed all 13 tests. Removing unused
+Node ambient typings lowered one 320 MiB run to about 581 MiB maximum RSS; the
+latest 288 MiB run reported 589,635,584 bytes (~562 MiB). CI sets
+`KARMA_BUILD_MODE=application` so Karma does not load the unused Webpack plugin;
+local Webpack tests retain that plugin. The Test stage prints its effective V8
+heap limit and available Linux cgroup memory counters before compilation.
+The 384 MiB and 320 MiB settings passed locally but were followed by Jenkins
+agent OOM kills during Test compilation. A 288 MiB probe passes locally and gives
+more heap headroom, but it is not proof that the 768 MiB container will fit.
 This does not measure combined Node, Chrome, and Jenkins container memory;
 the Test stage still requires verification on the actual agent. The existing
 builder package and local test defaults are unchanged; its deprecation warning

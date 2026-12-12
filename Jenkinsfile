@@ -56,7 +56,7 @@ pipeline {
             environment {
                 KARMA_BUILD_MODE = 'application'
                 NG_BUILD_PARALLEL_TS = '0'
-                NODE_OPTIONS = '--max-old-space-size=320 --max-semi-space-size=1'
+                NODE_OPTIONS = '--max-old-space-size=288 --max-semi-space-size=1'
             }
             steps {
                 dir('/root/workspace/celebrityskateboards-spa-angular') {
