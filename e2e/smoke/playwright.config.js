@@ -21,7 +21,7 @@ module.exports = defineConfig({
   webServer: {
     command: 'npm run ng -- serve --host 127.0.0.1 --port 4201',
     url: 'http://127.0.0.1:4201',
-    timeout: 120000,
+    timeout: process.env.CI ? 600000 : 120000,
     reuseExistingServer: false
   }
 });

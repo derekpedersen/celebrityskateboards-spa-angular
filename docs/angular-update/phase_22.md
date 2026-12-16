@@ -206,6 +206,11 @@ User commit: Pending
 - The Jenkins unit-test stage is temporarily disabled due to agent memory
 	pressure. Run `npm test` locally; CI no longer runs unit tests or produces
 	their coverage reports. The separate Browser Smoke stage remains enabled.
+- Jenkins run at `15ac1a74cc942b3efc2f86856382ad3c15290093` passed Build and
+	Lint and skipped Test as intended, but Browser Smoke timed out after two
+	minutes waiting for the Angular dev server. The CI server startup timeout is
+	now ten minutes; all 10 smoke tests passed locally in CI mode. Another Jenkins
+	run is needed to verify server startup and the remaining stages on the agent.
 - Maintenance: project maintainer reviews dependency updates and `npm audit`
 	monthly and promptly on security advisories; track Angular support and plan
 	the next supported major before the current major reaches end of support.
