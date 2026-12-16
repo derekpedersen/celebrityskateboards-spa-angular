@@ -195,6 +195,17 @@ User commit: Pending
 	RSS fell from 589,635,584 to 548,311,040 bytes (~523 MiB). This is a useful
 	software-side reduction, not yet validated against the Linux cgroup; rerun
 	Jenkins to see whether it is enough before changing the external agent limit.
+- Jenkins run at `73b59d2b9722218adde62c8c85c9aad8c1d6e678` passed Build and
+	Lint but again OOM-killed `jnlp` during Test compilation, before Chrome
+	launched. Test preflight reported 377,655,296 bytes current usage and
+	805,937,152 bytes container-lifetime peak against an 805,306,368-byte limit.
+	The spec import reductions were not sufficient for this agent. Increasing the
+	external agent memory limit or isolating compilation from Jenkins Java requires
+	cluster capacity review and another Jenkins run; the remaining stages are
+	still unverified.
+- The Jenkins unit-test stage is temporarily disabled due to agent memory
+	pressure. Run `npm test` locally; CI no longer runs unit tests or produces
+	their coverage reports. The separate Browser Smoke stage remains enabled.
 - Maintenance: project maintainer reviews dependency updates and `npm audit`
 	monthly and promptly on security advisories; track Angular support and plan
 	the next supported major before the current major reaches end of support.
