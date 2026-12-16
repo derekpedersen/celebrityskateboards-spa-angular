@@ -2,10 +2,9 @@ import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { StatesComponent } from './states.component';
 import { NO_ERRORS_SCHEMA, provideZoneChangeDetection } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 import { of, Subject } from 'rxjs';
-import { SharedModule } from '../shared/shared.module';
 import { SkateparkService } from '../skateparks/skatepark.service';
 import { Cities } from '../cities/city.model';
 
@@ -21,7 +20,7 @@ describe('StatesComponent', () => {
     service.getSkateparksGroupedByCityWithinState.and.returnValue(response);
     TestBed.configureTestingModule({
       declarations: [ StatesComponent ],
-      imports: [SharedModule, RouterTestingModule],
+      imports: [CommonModule],
       providers: [
         provideZoneChangeDetection(),
         { provide: ActivatedRoute, useValue: { params: of({ state: 'Washington' }) } },

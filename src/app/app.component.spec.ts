@@ -1,18 +1,17 @@
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import { NgZone, NO_ERRORS_SCHEMA, provideZoneChangeDetection } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Subject } from 'rxjs';
 import { SkateparkService } from './skateparks/skatepark.service';
 import { States } from './states/state.model';
-import { SharedModule } from './shared/shared.module';
-import { RouterTestingModule } from '@angular/router/testing';
 describe('AppComponent', () => {
   let response: Subject<States>;
 
   beforeEach(waitForAsync(() => {
     response = new Subject<States>();
     TestBed.configureTestingModule({
-      imports: [SharedModule, RouterTestingModule],
+      imports: [CommonModule],
       declarations: [
         AppComponent
       ],

@@ -179,6 +179,22 @@ User commit: Pending
 	CI now uses this lower heap cap. A larger agent memory limit or stage isolation
 	remains the reliable fallback. Docker is unavailable locally, so the remaining
 	pipeline stages still require Jenkins verification.
+- Jenkins run at `75bf7f58226c70ca6ca29c3d7c81c4e852ada2da` passed Dependencies,
+	then production Build (573.277s despite repeated agent disconnect/reconnects)
+	and Lint. Test preflight showed 381,751,296 bytes current usage (~364 MiB),
+	810,823,680 bytes prior cgroup peak (~773 MiB) against an 805,306,368-byte
+	limit, and 789,045 `memory.max` events; `oom` and `oom_kill` counters were
+	zero at preflight. The agent was OOM-killed during test compilation. This
+	confirms the stage reaches the container ceiling, but the counters do not
+	identify which process owns the peak.
+- Reduced the three app/cities/states specs' imports from `SharedModule` and
+	`RouterTestingModule` to `CommonModule`; the tests already use
+	`NO_ERRORS_SCHEMA`, mock the service, and only need `KeyValuePipe` from
+	CommonModule. Cold application-mode coverage still passed all 13 tests at the
+	288 MiB heap cap. Test output fell from 5.86 MB to 4.34 MB and macOS maximum
+	RSS fell from 589,635,584 to 548,311,040 bytes (~523 MiB). This is a useful
+	software-side reduction, not yet validated against the Linux cgroup; rerun
+	Jenkins to see whether it is enough before changing the external agent limit.
 - Maintenance: project maintainer reviews dependency updates and `npm audit`
 	monthly and promptly on security advisories; track Angular support and plan
 	the next supported major before the current major reaches end of support.

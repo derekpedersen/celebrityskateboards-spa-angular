@@ -77,16 +77,19 @@ The Test stage uses `npm test -- --builder-mode=application --source-map=false`
 to avoid the default Webpack compilation path, with `NG_BUILD_PARALLEL_TS=0`
 and `NODE_OPTIONS='--max-old-space-size=288 --max-semi-space-size=1'`.
 Coverage stays enabled. Cold local runs passed all 13 tests. Removing unused
-Node ambient typings lowered one 320 MiB run to about 581 MiB maximum RSS; the
-latest 288 MiB run reported 589,635,584 bytes (~562 MiB). CI sets
+Node ambient typings and replacing three specs' unnecessary `SharedModule`
+imports with `CommonModule` reduced the test bundle to 4.34 MB and the latest
+288 MiB run reported 548,311,040 bytes (~523 MiB) maximum RSS. CI sets
 `KARMA_BUILD_MODE=application` so Karma does not load the unused Webpack plugin;
 local Webpack tests retain that plugin. The Test stage prints its effective V8
 heap limit and available Linux cgroup memory counters before compilation.
 The 384 MiB and 320 MiB settings passed locally but were followed by Jenkins
 agent OOM kills during Test compilation. A 288 MiB probe passes locally and gives
 more heap headroom, but it is not proof that the 768 MiB container will fit.
-This does not measure combined Node, Chrome, and Jenkins container memory;
-the Test stage still requires verification on the actual agent. The existing
+The latest agent run reported 364 MiB current usage before Test, a prior
+container peak of 773 MiB against its 768 MiB limit, and 789,045 `memory.max`
+events; it was then OOM-killed during test compilation. This does not measure
+the individual process that caused the peak. The existing
 builder package and local test defaults are unchanged; its deprecation warning
 remains until the deferred builder-package migration.
 If it still exceeds the limit, provision more memory
