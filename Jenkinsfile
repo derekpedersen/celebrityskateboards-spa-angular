@@ -90,7 +90,7 @@ npm test -- --builder-mode=application --source-map=false
         stage('Browser Smoke') {
             steps {
                 dir('/root/workspace/celebrityskateboards-spa-angular') {
-                    runWithPinnedNode('CI=true npm run e2e', true)
+                    runWithPinnedNode('CI=true SMOKE_PREBUILT=1 npm run e2e', true)
                 }
             }
         }

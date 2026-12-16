@@ -211,6 +211,12 @@ User commit: Pending
 	minutes waiting for the Angular dev server. The CI server startup timeout is
 	now ten minutes; all 10 smoke tests passed locally in CI mode. Another Jenkins
 	run is needed to verify server startup and the remaining stages on the agent.
+- Jenkins run at `720e7909a9e7da7bc828b2768441030741fe876d` again passed Build
+	and Lint and skipped Test, but the dev server did not start within ten minutes
+	and the agent repeatedly disconnected. Jenkins Browser Smoke now serves the
+	existing production build with SPA fallback instead of recompiling it. All 10
+	smoke tests passed locally in this mode; agent memory fit and the remaining
+	pipeline stages still require Jenkins verification.
 - Maintenance: project maintainer reviews dependency updates and `npm audit`
 	monthly and promptly on security advisories; track Angular support and plan
 	the next supported major before the current major reaches end of support.

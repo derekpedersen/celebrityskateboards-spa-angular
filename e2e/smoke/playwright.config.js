@@ -19,7 +19,9 @@ module.exports = defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 5'] } }
   ],
   webServer: {
-    command: 'npm run ng -- serve --host 127.0.0.1 --port 4201',
+    command: process.env.SMOKE_PREBUILT === '1'
+      ? 'npx --no-install sirv ../../dist/celebrityskateboards-spa-angular/browser --single --host 127.0.0.1 --port 4201'
+      : 'npm run ng -- serve --host 127.0.0.1 --port 4201',
     url: 'http://127.0.0.1:4201',
     timeout: process.env.CI ? 600000 : 120000,
     reuseExistingServer: false
