@@ -1,14 +1,16 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Cities } from './city.model';
 import { SkateparkService } from '../skateparks/skatepark.service';
 import { ActivatedRoute } from '@angular/router';
 import { Skatepark } from '../skateparks/skatepark.model';
 
 @Component({
-    // tslint:disable-next-line: component-selector
+    // eslint-disable-next-line @angular-eslint/component-selector
     selector: 'city',
     templateUrl: './city.component.html',
-    styleUrls: ['./city.component.scss']
+    styleUrls: ['./city.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CityComponent implements OnInit {
 

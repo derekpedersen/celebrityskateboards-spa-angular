@@ -2,7 +2,7 @@ FROM nginx:alpine
 
 LABEL author="Derek Pedersen"
 
-COPY ./dist/celebrityskateboards-spa-angular /usr/share/nginx/html
+COPY ./dist/celebrityskateboards-spa-angular/browser /usr/share/nginx/html
 
 COPY ./.nginx/site.conf /etc/nginx/conf.d/default.conf
 

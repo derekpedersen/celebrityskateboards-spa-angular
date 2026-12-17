@@ -1,8 +1,10 @@
 <mat-accordion>
-        <mat-expansion-panel *ngFor="let state of states | keyvalue" [expanded]='open(state.key)'>
-                <mat-expansion-panel-header routerLink='/skateparks/{{state.key}}'>
-                        {{ state.key }}
-                </mat-expansion-panel-header>
-                <cities-sidenav [state]='state.key' [cities]='state.value'></cities-sidenav>
-        </mat-expansion-panel>
+  @for (state of states | keyvalue; track state) {
+    <mat-expansion-panel [expanded]='open(state.key)'>
+      <mat-expansion-panel-header routerLink='/skateparks/{{state.key}}'>
+        {{ state.key }}
+      </mat-expansion-panel-header>
+      <cities-sidenav [state]='state.key' [cities]='state.value'></cities-sidenav>
+    </mat-expansion-panel>
+  }
 </mat-accordion>
